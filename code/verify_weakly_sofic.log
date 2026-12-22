@@ -1,0 +1,10 @@
+[PASS] Exhaustive 256 2-vertex 2-label graphs (M=1,2,3; p=1..4): 15822 terminal lifts & 15822 initial lifts verified!
+[PASS] One-sided N_0 boundary-prefix terminal lift verified across all 256 graphs (5402 prefixes, M=3, L=5)!
+[PASS] Sobottka Example 7.11 truncation (A={0..4}, M=2): 8 period-2 orbits lifted & verified!
+[PASS] Theorem 1 (5)=>(3) active-subgraph reduction verified (dead-end pruned, |I_G(w)| <= |L_hat^-1(w)| exact)!
+[PASS] Theorem 2 uniform index-only K-to-1 lift verified across 249 non-empty graphs (K<=2, M=2, p=3)!
+[PASS] Theorem 3 exact 3-step SFT Gamma & order-3 2-block SBC Phi: 303/303 length-10 N_0/Z words match 100%!
+[PASS] Theorem 3 EXACT canonical follower-set graph (73 vertices, 111 edges): all 54 words in W_4 satisfy |T_GF(w)|=1 ('*' in w) and exact |T_GF(w)|=2N-3 (N=2,3,4,5 -> 1,3,5,7)!
+[PASS] Proposition 4 sharpness: constant-shift finite-list obstruction & 24/24 distinct square-gap follower sets verified!
+
+ALL_VERIFICATIONS_PASS in 6.648s

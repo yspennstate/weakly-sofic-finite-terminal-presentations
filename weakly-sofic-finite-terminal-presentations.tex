@@ -1,0 +1,993 @@
+\pdfgentounicode=1
+\input{glyphtounicode}
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+
+\definecolor{glight}{rgb}{0.90,0.90,0.90}
+\definecolor{gmid}{rgb}{0.55,0.55,0.55}
+\definecolor{gdark}{rgb}{0.22,0.22,0.22}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\rk}{\operatorname{rk}}
+
+\title{Graph Presentations of Infinite-Alphabet Weakly Sofic Shifts:\\
+Countable Characterization, Uniform Bounds, and Uncountable Separation}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In his classification of shift spaces over infinite alphabets, Sobottka asked whether finite terminal or initial vertex
+sets on length-$M$ words characterize weakly sofic shifts over $\mathbb{N}_0$ and $\mathbb{Z}$ (Problem~4), and
+whether the follower-set criterion (Theorem~7.9) and higher-block finite-multiplicity criterion (Theorem~7.4(i)) admit
+converses. Following Sobottka's 2025 corrigendum restricting these graph conditions to $1$-block weakly sofic shifts
+(Corollary~6.6), we establish a sharp cardinality dichotomy. Over every countable alphabet, Problem~4 holds affirmatively
+with the stronger $1$-block conclusion: $1$-block weak soficity is equivalent to finite terminal or initial sets on
+$W_M(\Lambda)$, finite follower-set terminal sets (automatically generating $\Lambda$ on $\mathbb{Z}$), and finite
+edge-label multiplicity for $\Lambda^{[M+1]}$. Over arbitrary alphabets, uniform bounds ($\le K$) yield $1$-block sofic
+shifts of order at most $K$. Over every uncountable alphabet, an explicit order-$3$ sofic shift shows the $1$-block
+converses fail and the corrigendum hypotheses are sharp.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 37B10; Secondary 37B02, 68Q45.\\
+\textbf{Keywords.} Infinite-alphabet shift space, weakly sofic shift, shift of finite type, labeled graph presentation,
+follower-set graph, sliding block code.
+
+\section{Introduction}\label{sec:intro}
+
+Let \phantomsection\label{def:lattice}$\mathbb{M}\in\{\mathbb{N}_0,\mathbb{Z}\}$ be a one-dimensional lattice under usual addition, where
+$\mathbb{N}_0=\{0,1,2,\dots\}$, and let $A$ be a nonempty alphabet endowed with the discrete topology. Equip
+$A^{\mathbb{M}}$ with the product (prodiscrete) topology and the left shift map $\sigma\colon A^{\mathbb{M}}\to
+A^{\mathbb{M}}$ given by $(\sigma x)_i=x_{i+1}$. A \emph{shift space} $\Lambda\subseteq A^{\mathbb{M}}$ is a
+$\sigma$-invariant subset ($\sigma(\Lambda)\subseteq\Lambda$ for $\mathbb{M}=\mathbb{N}_0$, and
+$\sigma(\Lambda)=\Lambda$ for $\mathbb{M}=\mathbb{Z}$) that is closed in $A^{\mathbb{M}}$, equivalently defined by
+forbidding a set of finite words $\mathcal{F}\subseteq\bigcup_{k\ge1}A^k$. For $m\ge1$, let
+\phantomsection\label{def:lang}$W_m(\Lambda)\subseteq A^m$ denote the set of length-$m$ words in $\Lambda$,
+let $W(\Lambda)=\bigcup_{m\ge1}W_m(\Lambda)$ be its language, and for $N\ge1$ let
+$\Lambda^{[N]}=\{(x_i\cdots x_{i+N-1})_{i\in\mathbb{M}}:x\in\Lambda\}\subseteq(A^N)^{\mathbb{M}}$ be its
+$N$-th higher-block shift.
+
+Over a finite alphabet $A$, the classical theory of Hedlund~\cite{Hed69}, Weiss~\cite{Wei73}, Fischer~\cite{Fis75},
+Kitchens~\cite{Kit98}, and Lind and Marcus~\cite{LM21} identifies shifts of finite type (SFTs) with shifts defined by
+finitely many forbidden words, and identifies sofic shifts with continuous shift-commuting factors of SFTs, or
+equivalently shift spaces presented by finite labeled directed graphs (and equivalently those with finitely many
+follower sets). When $A$ is infinite, compactness fails and the theory fragments sharply: continuous shift-commuting
+maps need not have uniform window radii~\cite{GSS16,SG17}, countable-state Markov shifts~\cite{Sar99} and ultragraph
+shifts~\cite{GS19} exhibit noncompact phenomena, shadowing relates to finite-order (bounded-length) forbidden
+words~\cite{GM20,DGS21}, and every shift space over $\mathbb{N}_0$ admits an infinite labeled graph presentation via
+its follower-set graph~\cite{Sob22}.
+
+To restore a coherent hierarchy over arbitrary alphabets, Sobottka~\cite{Sob22} (see also~\cite{AS21,CRV22}) defined
+an \emph{SFT} (or $M$-step SFT, $M\ge0$) as a shift space $\Gamma\subseteq\widehat{A}^{\mathbb{M}}$ defined by a
+(possibly infinite) set of forbidden words of uniformly bounded length at most $M+1$. A \emph{sliding block code}
+(SBC) $\Phi\colon\Gamma\to A^{\mathbb{M}}$ is a shift-commuting map determined by a single finite coordinate window
+$M_\Phi\subset\mathbb{M}$, and $\Phi$ is \emph{locally finite-to-one} (respectively, \emph{locally bounded
+finite-to-one of order $k$}) if for each $a\in A$ the preimage cylinder set
+\phantomsection\label{def:Ca}$C_a=\Phi^{-1}([a_0])$ can be expressed as a union of finitely many (respectively, at most
+$k$) cylinders of $\Gamma$~\cite[Definition~3.11]{Sob22}. A shift space $\Lambda\subseteq A^{\mathbb{M}}$ is a
+\emph{weakly sofic shift} (respectively, a \emph{sofic shift of order $k$}) if $\Lambda=\Phi(\Gamma)$ for some SFT
+$\Gamma$ and some surjective locally finite-to-one (respectively, locally bounded finite-to-one of order $k$) SBC
+$\Phi$~\cite[Definition~6.2]{Sob22}. When $\Phi=\Psi$ is a \emph{$1$-block code} (induced by a letter map
+\phantomsection\label{def:psi}$\psi\colon W_1(\Gamma)\to A$ via $(\Psi(y))_i=\psi(y_i)$), local finite-to-oneness
+means precisely that every fiber $\psi^{-1}(a)$ is finite (order $k$ means $|\psi^{-1}(a)|\le k$ for all $a\in A$); we
+call such a shift a \emph{$1$-block weakly sofic shift} (respectively, a \emph{$1$-block sofic shift of order $k$}).
+
+In Sobottka's original article~\cite{Sob22}, Lemma~5.3 claimed that every SFT over $\mathbb{N}_0$ or $\mathbb{Z}^d$
+has the property of nested cylinders, which was used to deduce in Corollary~6.6 that every weakly sofic shift is a
+$1$-block weakly sofic shift. Following counterexamples to Lemma~5.3 (investigated further by Tahamtan and Ahmadi
+Dastjerdi~\cite{TAD25}), Sobottka's 2025 corrigendum~\cite{Sob25} corrected Lemma~5.3 to $1$-step Markov shifts and
+correspondingly restricted Corollary~6.6, Theorem~7.4, and Theorem~7.9 to weakly sofic shifts $\Lambda=\Phi(\Gamma)$
+satisfying one of three sufficient conditions: (D1)~$\Gamma$ is a Markov shift, (D2)~$\Gamma$ has the property of
+nested cylinders, or (D3)~the cylinder supports defining $\Phi$ share a common coordinate (which always holds for
+$1$-block codes, so the Corollary~6.6 class coincides exactly with the class of $1$-block weakly sofic shifts).
+Sobottka~\cite{Sob25} also introduced Proposition~6.E and Theorem~7.E for general weakly sofic shifts, leaving open
+whether the graph-presentation converses hold.
+
+Specifically, for a directed labeled graph \phantomsection\label{def:graph}$\mathcal{H}=(V,E,s,r,\mathcal{L})$ with
+vertex set $V$, edge set $E$, source and range maps $s,r\colon E\to V$, and label map $\mathcal{L}\colon E\to A$,
+define its path-label set
+\begin{equation}\label{eq:XH}
+  X_{\mathcal{H}}\ :=\ \bigl\{(\mathcal{L}(e_i))_{i\in\mathbb{M}}\in A^{\mathbb{M}}
+  : e_i\in E\text{ and }r(e_i)=s(e_{i+1})\text{ for all }i\in\mathbb{M}\bigr\}.
+\end{equation}
+For each finite word $w=w_0\cdots w_{m-1}\in A^m$, let
+\begin{equation}\label{eq:IT}
+\begin{aligned}
+  I_{\mathcal{H}}(w)\ &:=\ \bigl\{s(e_0) : e_0\cdots e_{m-1}\text{ is a directed path in }\mathcal{H}
+  \text{ with }\mathcal{L}(e_j)=w_j\ \forall\,0\le j<m\bigr\},\\
+  T_{\mathcal{H}}(w)\ &:=\ \bigl\{r(e_{m-1}) : e_0\cdots e_{m-1}\text{ is a directed path in }\mathcal{H}
+  \text{ with }\mathcal{L}(e_j)=w_j\ \forall\,0\le j<m\bigr\}
+\end{aligned}
+\end{equation}
+be the initial and terminal vertex sets of paths labeled $w$. For a shift space $\Lambda\subseteq A^{\mathbb{M}}$, let
+\phantomsection\label{def:GF}$\mathcal{G}_{\mathcal{F}}$ denote its \emph{follower-set graph}, whose vertices are the
+follower sets $V(u)=\{v\in W(\Lambda):uv\in W(\Lambda)\}$ for $u\in W(\Lambda)\cup\{\epsilon\}$ (with
+$V(\epsilon)=W(\Lambda)$) and whose edges are $V(u)\xrightarrow{a}V(ua)$ whenever $ua\in W(\Lambda)$. Sobottka's
+corrected Theorems~7.4 and~7.9~\cite{Sob22,Sob25} show that every $1$-block weakly sofic shift admits $M\ge1$ such that
+$\Lambda^{[M+1]}=X_{\widehat{\mathcal{G}}}$ with finite label multiplicity, $\Lambda=X_{\mathcal{G}}=X_{\mathcal{H}}$
+with $|I_{\mathcal{G}}(w)|<\infty$ and $|T_{\mathcal{H}}(w)|<\infty$ on $W_M(\Lambda)$, and
+$|T_{\mathcal{G}_{\mathcal{F}}}(w)|<\infty$ on $W_M(\Lambda)$. Sobottka~\cite[Section~10]{Sob22} posed the graph-presentation converse as \textbf{Problem~4} (whether finite
+$T_{\mathcal{H}}(w)$ or $I_{\mathcal{G}}(w)$ on $W_M(\Lambda)$ implies weak soficity, yielding a converse to
+Theorems~7.4(ii) and~7.9) and asked in \textbf{Problem~3} whether weak soficity of $\Lambda^{[N]}$ implies weak
+soficity of $\Lambda$ (which Sobottka noted would provide a converse to Theorem~7.4(i)), having established only the
+$M=1$ case in Theorems~7.5 and~7.10.
+
+\subsection{Main results}\label{sec:results}
+
+We answer Problem~4 affirmatively over every countable alphabet (yielding the stronger $1$-block conclusion) and prove
+the graph converses of Theorems~7.4(i) and~7.9 there, establish an alphabet-free uniform order-$K$ characterization,
+and show that over every uncountable alphabet the $1$-block form of these converses fails and conditions~(D1)--(D3) of
+Sobottka's corrected Corollary~6.6 are sharp. (Sobottka's Problem~3 and the general non-$1$-block form of Problem~4
+over uncountable alphabets remain open; see the Open problems section.)
+
+\begin{theorem}[Complete five-way characterization over countable alphabets]\label{thm:countable}
+Let $A$ be a countable (finite or countably infinite) alphabet, let $\mathbb{M}\in\{\mathbb{N}_0,\mathbb{Z}\}$, and let
+$\Lambda\subseteq A^{\mathbb{M}}$ be nonempty. The following five conditions are equivalent:
+\begin{enumerate}
+\item[\textup{(i)}] $\Lambda$ is a $1$-block weakly sofic shift, i.e., there exist an SFT
+$\Gamma\subseteq\widehat{A}^{\mathbb{M}}$ and a surjective $1$-block locally finite-to-one SBC
+$\Psi\colon\Gamma\to\Lambda$ (equivalently, $\Lambda$ is a weakly sofic shift satisfying any of conditions
+\textup{(D1)--(D3)} of Sobottka's corrected Corollary~6.6~\cite{Sob22,Sob25}).
+\item[\textup{(ii)}] There exist an integer $M\ge1$ and a directed labeled graph $\mathcal{H}$ with labels in $A$ such
+that $\Lambda=X_{\mathcal{H}}$ and $|T_{\mathcal{H}}(w)|<\infty$ for every $w\in W_M(\Lambda)$.
+\item[\textup{(iii)}] There exist an integer $M\ge1$ and a directed labeled graph $\mathcal{G}$ with labels in $A$ such
+that $\Lambda=X_{\mathcal{G}}$ and $|I_{\mathcal{G}}(w)|<\infty$ for every $w\in W_M(\Lambda)$.
+\item[\textup{(iv)}] $\Lambda$ is a shift space and there exists an integer $M\ge1$ such that its follower-set graph
+$\mathcal{G}_{\mathcal{F}}$ satisfies $|T_{\mathcal{G}_{\mathcal{F}}}(w)|<\infty$ for every $w\in W_M(\Lambda)$.
+\item[\textup{(v)}] $\Lambda$ is a shift space and there exist an integer $M\ge1$ and a directed labeled graph
+$\widehat{\mathcal{G}}$ with labels in $A^{M+1}$ such that $\Lambda^{[M+1]}=X_{\widehat{\mathcal{G}}}$ and every label
+$w\in W_{M+1}(\Lambda)$ appears on only finitely many edges of $\widehat{\mathcal{G}}$.
+\end{enumerate}
+Moreover, in \textup{(ii)} and \textup{(iii)} neither closedness of $X_{\mathcal{H}},X_{\mathcal{G}}$ nor countability
+of the vertex and edge sets needs to be assumed: closedness follows automatically, and the witnessing SFT $\Gamma$ in
+\textup{(i)} can be chosen to be an $M$-step SFT. In \textup{(iv)}, the follower-set graph automatically satisfies
+$X_{\mathcal{G}_{\mathcal{F}}}=\Lambda$ even when $\mathbb{M}=\mathbb{Z}$.
+\end{theorem}
+
+When the terminal or initial vertex counts are uniformly bounded, the countability assumption disappears completely.
+
+\begin{theorem}[Uniformly bounded presentations over arbitrary alphabets]\label{thm:uniform}
+Let $A$ be an arbitrary alphabet (finite, countable, or uncountable), let $\mathbb{M}\in\{\mathbb{N}_0,\mathbb{Z}\}$,
+let $\Lambda\subseteq A^{\mathbb{M}}$ be nonempty, and let $M,K\ge1$ be integers. If either
+\begin{enumerate}
+\item[\textup{(a)}] $\Lambda=X_{\mathcal{H}}$ for a directed labeled graph $\mathcal{H}$ with
+$|T_{\mathcal{H}}(w)|\le K$ for all $w\in W_M(\Lambda)$, or
+\item[\textup{(b)}] $\Lambda=X_{\mathcal{G}}$ for a directed labeled graph $\mathcal{G}$ with
+$|I_{\mathcal{G}}(w)|\le K$ for all $w\in W_M(\Lambda)$, or
+\item[\textup{(c)}] $\Lambda$ is a shift space with $|T_{\mathcal{G}_{\mathcal{F}}}(w)|\le K$ for all
+$w\in W_M(\Lambda)$,
+\end{enumerate}
+then $\Lambda$ is a shift space and a $1$-block sofic shift of order at most $K$: specifically, there exist an $M$-step
+SFT $\Gamma\subseteq(A\times\{1,\dots,K\})^{\mathbb{M}}$ and the coordinate projection
+$\Psi((a_i,c_i))_{i\in\mathbb{M}}=(a_i)_{i\in\mathbb{M}}$ such that $\Psi(\Gamma)=\Lambda$. Conversely, every $1$-block
+sofic shift of order $k$ satisfies \textup{(a)}, \textup{(b)}, and \textup{(c)} for some $M\ge1$ with uniform bounds
+$k^M$, $k^M$, and $2^{k^M}-1$, respectively.
+\end{theorem}
+
+By contrast, once $A$ is uncountable and the finite bounds on $|T_{\mathcal{H}}(w)|$ are allowed to depend on $w$, the
+equivalence in \cref{thm:countable} fails. Moreover, the same uncountable construction shows unconditionally that
+conditions~(D1)--(D3) in Sobottka's 2025 corrigendum~\cite[Corollary~6.6]{Sob25} cannot be removed: an order-$3$ sofic
+shift over an uncountable alphabet need not admit any $1$-block locally finite-to-one SFT cover.
+
+\begin{theorem}[Uncountable separation and sharpness of Corollary~6.6]\label{thm:uncountable}
+Let $A$ be any uncountable alphabet and let $\mathbb{M}\in\{\mathbb{N}_0,\mathbb{Z}\}$. Then there exists a nonempty
+shift space $\Lambda'\subseteq A^{\mathbb{M}}$ such that:
+\begin{enumerate}
+\item[\textup{(i)}] $\Lambda'$ is a sofic shift of order $3$: specifically, $\Lambda'=\Phi(\Gamma)$ where $\Gamma$ is
+a $3$-step SFT and $\Phi$ is a locally bounded finite-to-one $2$-block SBC whose preimage sets $C_a=\Phi^{-1}([a_0])$
+are each a union of at most $3$ cylinders on coordinates $\{0,1\}\subset\mathbb{M}$;
+\item[\textup{(ii)}] the follower-set graph $\mathcal{G}_{\mathcal{F}}$ of $\Lambda'$ satisfies
+$X_{\mathcal{G}_{\mathcal{F}}}=\Lambda'$ and $|T_{\mathcal{G}_{\mathcal{F}}}(w)|<\infty$ for every
+$w\in W_4(\Lambda')$; and
+\item[\textup{(iii)}] $\Lambda'$ is not a $1$-block weakly sofic shift: there exist no SFT $\Gamma_1$ and no surjective
+$1$-block locally finite-to-one SBC $\Psi\colon\Gamma_1\to\Lambda'$.
+\end{enumerate}
+For any alphabet with $|A|\ge 2^{\aleph_0}$ (such as $A=\{0,1\}^{\mathbb{N}_0}\sqcup\{*\}$), the construction is
+completely explicit and requires no Axiom of Choice. Moreover, the closed disjoint-orbit variant
+$\Lambda_{\mathrm{per}}\subseteq A^{\mathbb{M}}$ satisfies both $|T_{\mathcal{H}}(w)|<\infty$ and
+$|I_{\mathcal{H}}(w)|<\infty$ for all $w\in W_3(\Lambda_{\mathrm{per}})$ while likewise failing to be $1$-block weakly
+sofic.
+\end{theorem}
+
+Finally, we record the sharpness of the remaining structural conventions in \cref{thm:countable,thm:uniform}.
+
+\begin{proposition}[Sharpness of the SFT convention and the finite-terminal hypothesis]\label{prop:sharp}
+Let $\mathbb{M}\in\{\mathbb{N}_0,\mathbb{Z}\}$.
+\begin{enumerate}
+\item[\textup{(i)}] \textup{(Bounded-length vs.\ finite-list SFT.)} Over $A=\mathbb{N}_+=\{1,2,\dots\}$, the countable
+constant shift $\Lambda_{\mathrm{const}}=\{a^{\mathbb{M}}:a\in\mathbb{N}_+\}$ is a $1$-step Markov shift with
+$|T_{\mathcal{H}}(a)|=|I_{\mathcal{H}}(a)|=1$ for all $a\in A$, yet $\Lambda_{\mathrm{const}}$ cannot be written as
+$\Psi(\Gamma)$ for any shift $\Gamma=X_{\mathcal{F}}$ defined by a \emph{finite list} $\mathcal{F}$ of forbidden words
+and any $1$-block locally finite-to-one SBC $\Psi$.
+\item[\textup{(ii)}] \textup{(Necessity of finite terminal sets.)} Over $A=\{0,1\}$, the square-gap shift
+$\Lambda_{\mathrm{sq}}=\{x\in\{0,1\}^{\mathbb{M}}:\text{every factor }10^k1\text{ has }k=n^2\text{ for some }n\ge1\}$
+admits a countable labeled graph presentation $\mathcal{H}$ with $X_{\mathcal{H}}=\Lambda_{\mathrm{sq}}$, yet has
+infinitely many follower sets and is not $1$-block weakly sofic.
+\item[\textup{(iii)}] \textup{(Redundancy of graph countability.)} Over $A=\{0,1\}$, there exists a labeled graph
+$\mathcal{H}$ with uncountably many vertices and edges presenting $X_{\mathcal{H}}=\{0,1\}^{\mathbb{M}}$ such that
+$|T_{\mathcal{H}}(w)|=1$ for every $w\in W_1(X_{\mathcal{H}})$.
+\end{enumerate}
+\end{proposition}
+
+\section{Compactness lemmas for finite-fiber codes and follower sets}\label{sec:prelim}
+
+We begin with two elementary diagonal compactness arguments over the countable lattice $\mathbb{M}$. They keep the
+proofs of \cref{thm:countable,thm:uniform,thm:uncountable} completely self-contained and resolve the subtle question
+raised in~\cite[Section~6]{Sob22} of when the follower-set graph generates $\Lambda$ on $\mathbb{Z}$.
+
+\begin{lemma}[Automatic closedness under $1$-block finite-fiber codes]\label{lem:closed}
+Let $A$ and $\widehat{A}$ be arbitrary alphabets, let $\mathbb{M}\in\{\mathbb{N}_0,\mathbb{Z}\}$, let
+$\Gamma\subseteq\widehat{A}^{\mathbb{M}}$ be a shift space, and let $\Psi\colon\Gamma\to A^{\mathbb{M}}$ be a $1$-block
+SBC induced by a map $\psi\colon\widehat{A}\to A$ with $|\psi^{-1}(a)|<\infty$ for every $a\in A$. Then
+$\Psi(\Gamma)$ is a closed shift space in $A^{\mathbb{M}}$.
+\end{lemma}
+
+\begin{proof}
+Because $\Psi$ commutes with $\sigma$, $\Psi(\Gamma)$ is $\sigma$-invariant. To show closedness, let
+$(y^{(n)})_{n\ge1}$ be a sequence in $\Gamma$ such that $\Psi(y^{(n)})\to x=(x_i)_{i\in\mathbb{M}}$ in the prodiscrete
+topology on $A^{\mathbb{M}}$. For each coordinate $i\in\mathbb{M}$, there exists $N_i\ge1$ such that
+$\psi(y^{(n)}_i)=x_i$ for all $n\ge N_i$, so the $i$-th coordinates $(y^{(n)}_i)_{n\ge N_i}$ lie inside the finite set
+$\psi^{-1}(x_i)$. Enumerating the countable lattice $\mathbb{M}=\{g_1,g_2,\dots\}$ and extracting nested subsequences
+inductively on each finite fiber $\psi^{-1}(x_{g_\ell})$, the diagonal subsequence $(y^{(n_k)})_{k\ge1}$ converges
+coordinatewise to a point $y\in\widehat{A}^{\mathbb{M}}$ satisfying $\psi(y_i)=x_i$ for all $i\in\mathbb{M}$. Since
+$\Gamma$ is closed in $\widehat{A}^{\mathbb{M}}$, we have $y\in\Gamma$, and hence $x=\Psi(y)\in\Psi(\Gamma)$.
+\end{proof}
+
+\begin{lemma}[Follower-set graph presentation on $\mathbb{N}_0$ and $\mathbb{Z}$]\label{lem:follower}
+Let $A$ be an arbitrary alphabet, let $\mathbb{M}\in\{\mathbb{N}_0,\mathbb{Z}\}$, and let $\Lambda\subseteq
+A^{\mathbb{M}}$ be a nonempty shift space with follower-set graph $\mathcal{G}_{\mathcal{F}}$. Suppose there exists an
+integer $M\ge1$ such that $|T_{\mathcal{G}_{\mathcal{F}}}(w)|<\infty$ for every $w\in W_M(\Lambda)$. Then
+$X_{\mathcal{G}_{\mathcal{F}}}=\Lambda$.
+\end{lemma}
+
+\begin{proof}
+For the inclusion $X_{\mathcal{G}_{\mathcal{F}}}\subseteq\Lambda$, let $(e_i)_{i\in\mathbb{M}}$ be any
+$\mathbb{M}$-infinite path in $\mathcal{G}_{\mathcal{F}}$ with label sequence $x_i=\mathcal{L}(e_i)$. Every finite
+factor $x_a\cdots x_b$ ($a\le b$ in $\mathbb{M}$) labels a finite path starting at some vertex $V(u)$ with
+$u\in W(\Lambda)\cup\{\epsilon\}$, so $u x_a\cdots x_b\in W(\Lambda)$ by definition of the edges of
+$\mathcal{G}_{\mathcal{F}}$, and hence $x_a\cdots x_b\in W(\Lambda)$. Since $\Lambda$ is closed and $\sigma$-invariant,
+$x\in\Lambda$.
+
+For the reverse inclusion $\Lambda\subseteq X_{\mathcal{G}_{\mathcal{F}}}$, when $\mathbb{M}=\mathbb{N}_0$ every
+$x=(x_i)_{i\ge0}\in\Lambda$ is presented directly by the path starting at $V(\epsilon)$ through vertices
+$q_t=V(x_0\cdots x_t)$ for $t\ge0$ (compare~\cite[Theorem~6.1]{Sob22}). When $\mathbb{M}=\mathbb{Z}$, fix
+$x=(x_i)_{i\in\mathbb{Z}}\in\Lambda$. For every integer $n\ge M$, consider the finite path in
+$\mathcal{G}_{\mathcal{F}}$ starting at $V(\epsilon)$ at index $-n$ and reading $x_{-n}\cdots x_n$, whose vertex after
+reading $x_t$ ($-n\le t\le n$) is \phantomsection\label{def:qt}$q^{(n)}_t:=V(x_{-n}\cdots x_t)$. For each fixed $t\in\mathbb{Z}$ and every
+$n\ge\max(M,\,M-t,\,|t|)$, the suffix $w_t:=x_{t-M+1}\cdots x_t\in W_M(\Lambda)$ is read by the last $M$ edges ending at
+$q^{(n)}_t$, so $q^{(n)}_t\in T_{\mathcal{G}_{\mathcal{F}}}(w_t)$. Because every $T_{\mathcal{G}_{\mathcal{F}}}(w_t)$
+is finite, diagonal extraction over the countable set $\mathbb{Z}$ yields a subsequence $(n_k)_{k\ge1}$ along which
+$q^{(n_k)}_t$ is eventually constant for every $t\in\mathbb{Z}$, say equal to $q_t\in T_{\mathcal{G}_{\mathcal{F}}}(w_t)$.
+For each $t\in\mathbb{Z}$, choosing $k$ large enough that $q^{(n_k)}_{t-1}=q_{t-1}$ and $q^{(n_k)}_t=q_t$ shows that
+$\mathcal{G}_{\mathcal{F}}$ contains a directed edge $e_t$ labeled $x_t$ from $q_{t-1}$ to $q_t$. Thus
+$(e_t)_{t\in\mathbb{Z}}$ is a bi-infinite path in $\mathcal{G}_{\mathcal{F}}$ presenting $x$, giving
+$x\in X_{\mathcal{G}_{\mathcal{F}}}$.
+\end{proof}
+
+\section{Countable characterization and uniform bounds}\label{sec:mainproofs}
+
+We now prove \cref{thm:countable} and \cref{thm:uniform}. The heart of \cref{thm:countable} is the leftmost
+maximum-rank lift, which encodes each length-$M$ word's terminal (or initial) vertex onto its unique leftmost letter of
+highest rank, guaranteeing finite fibers over every letter of a countable alphabet while keeping all transition checks
+inside windows of length $M+1$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Latex, thick]
+  % Top panel (a): Spacious full-width 15.6cm leftmost max-rank slot assignment (Theorem 1)
+  \begin{scope}[xshift=0cm, yshift=4.95cm]
+    \draw[gmid, line width=0.5pt] (0,0) rectangle (15.60,3.85);
+    \node[above, font=\footnotesize\bfseries] at (7.80,3.92) {(a) Leftmost max-rank slot assignment (\cref{thm:countable})};
+
+    % Left side: 3-cell word tape w = x_{t-2} x_{t-1} x_t (M=3)
+    \node[right, font=\scriptsize] at (0.30,3.48) {Length-$M$ window $w=x_{t-2}x_{t-1}x_t$ ($M=3$, end $t$):};
+    \foreach \idx/\lab/\rkl/\hl in {0/$x_{t-2}$/rk $2$/0, 1/$x_{t-1}$/rk $5$/1, 2/$x_t$/rk $5$/0} {
+      \ifnum\hl=1
+        \fill[glight] (0.50+2.20*\idx,2.42) rectangle (2.35+2.20*\idx,3.12);
+      \fi
+      \draw[black, line width=0.65pt] (0.50+2.20*\idx,2.42) rectangle (2.35+2.20*\idx,3.12);
+      \node[font=\scriptsize] at (1.425+2.20*\idx,2.88) {\lab};
+      \node[font=\scriptsize] at (1.425+2.20*\idx,2.60) {\rkl};
+    }
+
+    % Downward arrow from leftmost max site i* = t-1 (center x=3.625)
+    \draw[black, ->, line width=0.8pt] (3.625,2.40) -- (3.625,1.46);
+    \node[right, font=\scriptsize] at (3.76,1.94) {$p^*=\iota(w)=1,\ j^*=1$};
+
+    % Decorated tuple box at bottom-left (width 7.05cm)
+    \draw[black, fill=white, line width=0.65pt] (0.32,0.34) rectangle (7.38,1.38);
+    \node[font=\scriptsize] at (3.85,1.08) {Decorated symbol at site $i^*=t-j^*=t-1$:};
+    \node[font=\scriptsize] at (3.85,0.66) {$\hat{x}_{i^*}=(x_{i^*},\; u_0=\bot,\; \mathbf{u_1=v_t\in T_{\mathcal{H}}(w)},\; u_2=\bot)$};
+
+    % Vertical divider & right-hand invariant summary (x = 7.72..15.35)
+    \draw[glight, line width=0.5pt] (7.68,0.28) -- (7.68,3.56);
+    \node[right, font=\scriptsize\bfseries] at (7.96,3.34) {Structural invariants of the $M$-step lift $\Gamma$:};
+    \node[right, font=\scriptsize] at (7.96,2.76) {1. \emph{Zero slot collisions:} $(i,j)$ uniquely fixes $t=i+j$.};
+    \node[right, font=\scriptsize] at (7.96,2.18) {2. \emph{Finite vertex pool:} $v_t\in U(x_{i^*})$, $|U(a)|<\infty$.};
+    \node[right, font=\scriptsize] at (7.96,1.60) {3. \emph{Finite $1$-block fibers:} $|\psi^{-1}(a)|=(|U(a)|+1)^M$.};
+    \node[right, font=\scriptsize] at (7.96,1.02) {4. \emph{Length-$(M{+}1)$ check:} $(v_{t-1},v_t,x_t)\in E(\mathcal{H})$.};
+    \node[right, font=\scriptsize] at (7.96,0.44) {5. \emph{Auto-closedness:} diagonal compactness (\cref{lem:closed}).};
+  \end{scope}
+
+  % Bottom panel (b): Spacious full-width 15.6cm 3-step SFT Gamma & order-3 2-block SBC Phi (Theorem 3)
+  \begin{scope}[xshift=0cm, yshift=0cm]
+    \draw[gmid, line width=0.5pt] (0,0) rectangle (15.60,4.25);
+    \node[above, font=\footnotesize\bfseries] at (7.80,4.32) {(b) $3$-step SFT $\Gamma$ and order-$3$ $2$-block SBC $\Phi$ (\cref{thm:uncountable})};
+
+    \node[right, font=\scriptsize] at (0.32,3.90) {Tagged countdown cycle in $\Gamma\subseteq\Sigma^{\mathbb{M}}$ for pair $\alpha<\beta$ ($N=N(\alpha,\beta)$):};
+
+    % 4 spacious state boxes at y=2.45
+    \node[draw=black, rounded corners=2pt, fill=glight, minimum width=1.80cm, minimum height=0.58cm, font=\scriptsize] (S) at (1.90,2.45) {$(*,S)$};
+    \node[draw=black, rounded corners=2pt, fill=white, minimum width=1.80cm, minimum height=0.58cm, font=\scriptsize] (L) at (5.75,2.45) {$(\alpha,L)$};
+    \node[draw=black, rounded corners=2pt, fill=white, minimum width=1.80cm, minimum height=0.58cm, font=\scriptsize] (C) at (9.60,2.45) {$(n,C)$};
+    \node[draw=black, rounded corners=2pt, fill=white, minimum width=1.80cm, minimum height=0.58cm, font=\scriptsize] (R) at (13.45,2.45) {$(\beta,R)$};
+
+    \draw[->] (S) -- node[above, font=\scriptsize] {$n=N$} (L);
+    \draw[->] (L) -- (C);
+    \draw[->] (C) -- (R);
+    % Gentle top return arc R -> L when n >= 2 (stays cleanly below y=3.70)
+    \draw[->] (R.north) to[out=166, in=14] node[above, font=\scriptsize] {$n\ge 2:\;n\mapsto n-1$ (same $\alpha,\beta$)} (L.north);
+    % Gentle bottom dashed arc R -> S when n = 1 (stays cleanly above y=1.30)
+    \draw[->, densely dashed] (R.south) to[out=-170, in=-10] node[below, font=\scriptsize] {$n=1$ (end block, free next pair)} (S.south);
+
+    % Horizontal divider & 2-block Phi readout
+    \draw[glight, line width=0.5pt] (0.30,1.16) -- (15.30,1.16);
+    \node[right, font=\scriptsize] at (0.32,0.80) {\textbf{Order-$3$ $2$-block SBC $\Phi$ on $\{0,1\}$:}\;\; $C_*=[y_0=(*,S)]_\Gamma$,\;\; $C_a=[y_0=(a,L)]_\Gamma\cup[y_0=(a,R)]_\Gamma\cup[y_1=(a,R)]_\Gamma$.};
+    \node[right, font=\scriptsize] at (0.32,0.36) {\textbf{Separation:}\;\; $\Phi(\Gamma)=\Lambda'$ (blocks $*(\alpha\beta\beta)^{N(\alpha,\beta)}$) has $|T_{\mathcal{G}_{\mathcal{F}}}(w)|<\infty$ on $W_4(\Lambda')$, yet fails $1$-block weak soficity.};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a)~The leftmost maximum-rank slot assignment in \cref{thm:countable}: each length-$M$ window
+$w=x_{t-M+1}\cdots x_t$ stores its terminal vertex $v_t\in T_{\mathcal{H}}(w)$ in slot $j^*=M-1-\iota(w)$ at its
+leftmost max-rank site $i^*=t-j^*$, preventing collisions ($i^*+j^*=t$) and bounding every fiber by
+$(|U(a)|+1)^M<\infty$. (b)~The $3$-step SFT $\Gamma$ and order-$3$ $2$-block SBC $\Phi$ of \cref{thm:uncountable},
+generating concatenations of $*(\alpha\beta\beta)^{N(\alpha,\beta)}$ over an uncountable alphabet without admitting
+any $1$-block locally finite-to-one SFT cover.}
+\label{fig:constructions}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:countable}]
+We prove the cycle of implications
+$\textup{(i)}\Rightarrow\textup{(ii)},\textup{(iii)},\textup{(iv)},\textup{(v)}$,
+$\textup{(ii)}\Rightarrow\textup{(i)}$, $\textup{(iii)}\Rightarrow\textup{(i)}$,
+$\textup{(iv)}\Rightarrow\textup{(ii)}$, and $\textup{(v)}\Rightarrow\textup{(iii)}$.
+
+\medskip
+\noindent\emph{Step~1: $\textup{(i)}\Rightarrow\textup{(ii)},\textup{(iii)},\textup{(iv)},\textup{(v)}$.}
+Suppose $\Lambda=\Psi(\Gamma)$ where $\Gamma\subseteq\widehat{A}^{\mathbb{M}}$ is an $M$-step SFT (with $M\ge1$; a
+$0$-step full shift is also $1$-step) and $\Psi$ is a $1$-block SBC with finite-to-one letter map
+$\psi\colon W_1(\Gamma)\to A$. By \cref{lem:closed}, $\Lambda$ is a shift space. By Sobottka's corrected
+Corollary~6.6, Theorem~7.4, and Theorem~7.9~\cite{Sob22,Sob25}, \textup{(ii)}, \textup{(iii)}, \textup{(iv)}, and
+\textup{(v)} all follow directly. For self-containedness, let $G_\Gamma$ be the de~Bruijn edge graph with vertices
+$W_M(\Gamma)$, edges $W_{M+1}(\Gamma)$, source $s(u_0\cdots u_M)=u_0\cdots u_{M-1}$, and range
+$r(u_0\cdots u_M)=u_1\cdots u_M$ (so $X_{G_\Gamma}=\Gamma^{[M+1]}$).
+\begin{itemize}
+\item Labeling each edge $u_0\cdots u_M$ of $G_\Gamma$ by $\psi(u_0)\cdots\psi(u_M)\in A^{M+1}$ yields
+$\widehat{\mathcal{G}}$ presenting $\Lambda^{[M+1]}$ in which each $w\in W_{M+1}(\Lambda)$ appears at most
+$|\psi^{-1}(w)|<\infty$ times, proving~\textup{(v)}.
+\item Labeling each edge $u_0\cdots u_M$ of $G_\Gamma$ by $\psi(u_0)$ yields $\mathcal{G}$ presenting $\Lambda$ (for
+both $\mathbb{M}=\mathbb{N}_0$ and $\mathbb{M}=\mathbb{Z}$) with $I_{\mathcal{G}}(w)\subseteq\psi^{-1}(w)$ for every
+$w\in W_M(\Lambda)$, so $|I_{\mathcal{G}}(w)|\le|\psi^{-1}(w)|<\infty$, proving~\textup{(iii)}.
+\item Labeling $G_\Gamma$ by $\psi(u_M)$ when $\mathbb{M}=\mathbb{Z}$ (and, when $\mathbb{M}=\mathbb{N}_0$, adjoining
+the prefix-padded vertices $\epsilon^k u_0\cdots u_{M-1-k}$ and edges $\epsilon^k u_0\cdots u_{M-k}$ for $1\le k\le M$,
+with source $\epsilon^k u_0\cdots u_{M-1-k}$, range $\epsilon^{k-1} u_0\cdots u_{M-k}$, and label $\psi(u_{M-k})$, where
+$k=M$ gives the start vertex $\epsilon^M$, as in~\cite[Theorem~7.3]{Sob22}) yields $\mathcal{H}$ presenting $\Lambda$
+in which every length-$M$ path labeled $w\in W_M(\Lambda)$ terminates at a word in $\psi^{-1}(w)$, so
+$|T_{\mathcal{H}}(w)|\le|\psi^{-1}(w)|<\infty$, proving~\textup{(ii)}.
+\item Because every vertex $q$ of $\mathcal{H}$ occurs on an $\mathbb{M}$-infinite path in $\mathcal{H}$, every finite
+path starting at $q$ extends to an $\mathbb{M}$-infinite path; writing $F_{\mathcal{H}}(q)$ for the set of labels of
+finite paths starting at $q$, every word $vw\in W(\Lambda)$ with $w\in W_M(\Lambda)$ satisfies
+$V(vw)=\bigcup_{q\in T_{\mathcal{H}}(vw)}F_{\mathcal{H}}(q)$ with $\varnothing\neq T_{\mathcal{H}}(vw)\subseteq
+T_{\mathcal{H}}(w)$. Hence $|T_{\mathcal{G}_{\mathcal{F}}}(w)|\le 2^{|T_{\mathcal{H}}(w)|}-1<\infty$, proving~\textup{(iv)}.
+\end{itemize}
+
+\medskip
+\noindent\emph{Step~2: $\textup{(ii)}\Rightarrow\textup{(i)}$.}
+\leavevmode\phantomsection\label{def:rk}%
+Assume $\Lambda=X_{\mathcal{H}}\neq\varnothing$ for a directed labeled graph $\mathcal{H}=(V,E,s,r,\mathcal{L})$ with
+$|T_{\mathcal{H}}(w)|<\infty$ for all $w\in W_M(\Lambda)$. Because $A$ is countable, fix an injection
+$\rk\colon A\to\mathbb{N}_+$ such that for every $a\in A$ the sublevel set
+$A_{\le a}:=\{b\in A:\rk(b)\le\rk(a)\}$ is finite (namely, a bijection with $\mathbb{N}_+$ if $A$ is infinite, or with
+$\{1,\dots,|A|\}$ if $A$ is finite). For every word $w=w_0\cdots w_{M-1}\in A^M$, define its \emph{leftmost max-rank
+index}
+\begin{equation}\label{eq:iota}
+  \iota(w)\ :=\ \min\Bigl\{p\in\{0,\dots,M-1\}:\rk(w_p)=\max_{0\le q<M}\rk(w_q)\Bigr\}.
+\end{equation}
+For each letter $a\in A$, define the finite vertex pool
+\begin{equation}\label{eq:Ua}
+  U(a)\ :=\ \bigcup_{\substack{w\in W_M(\Lambda)\\ \max_{0\le q<M}\rk(w_q)=\rk(a)}} T_{\mathcal{H}}(w).
+\end{equation}
+Every word $w$ indexing the union in \eqref{eq:Ua} lies in $(A_{\le a})^M$, which is finite, and each
+$T_{\mathcal{H}}(w)$ is finite by hypothesis; hence $|U(a)|<\infty$ for every $a\in A$. Fix a sentinel symbol
+\phantomsection\label{def:Ahat}$\bot\notin V$ and set
+\[
+  \widehat{A}\ :=\ \bigsqcup_{a\in A}\,\{a\}\times\bigl(U(a)\cup\{\bot\}\bigr)^M,
+\]
+with $1$-block projection $\psi\colon\widehat{A}\to A$ given by $\psi(a,u_0,\dots,u_{M-1}):=a$. For every $a\in A$,
+$|\psi^{-1}(a)|=(|U(a)|+1)^M<\infty$, so the induced $1$-block SBC $\Psi\colon\widehat{A}^{\mathbb{M}}\to A^{\mathbb{M}}$
+is locally finite-to-one.
+
+Write a generic symbol of $\widehat{A}$ as \phantomsection\label{def:xhati}$\hat{x}_i=(x_i,u^{(i)}_0,\dots,u^{(i)}_{M-1})$. Define an $M$-step SFT
+$\Gamma\subseteq\widehat{A}^{\mathbb{M}}$ by forbidding all length-$M$ words violating \textup{(L1)} and all
+length-$(M+1)$ words violating \textup{(L2)}:
+\begin{enumerate}
+\item[\textup{(L1)}] A word $\hat{x}_0\cdots\hat{x}_{M-1}\in\widehat{A}^M$ is allowed if and only if, setting
+$w=x_0\cdots x_{M-1}$, $p^*=\iota(w)$, and $j^*=M-1-p^*$, we have $w\in W_M(\Lambda)$,
+$u^{(p^*)}_{j^*}\in T_{\mathcal{H}}(w)$, and $u^{(p)}_{M-1-p}=\bot$ for every $p\in\{0,\dots,M-1\}\setminus\{p^*\}$.
+\item[\textup{(L2)}] A word $\hat{x}_0\cdots\hat{x}_M\in\widehat{A}^{M+1}$ whose two length-$M$ subwords satisfy
+\textup{(L1)} is allowed if and only if, letting $v_{\mathrm{prev}}\in T_{\mathcal{H}}(x_0\cdots x_{M-1})$ and
+$v_{\mathrm{curr}}\in T_{\mathcal{H}}(x_1\cdots x_M)$ be the unique vertices extracted from those two subwords by
+\textup{(L1)}, there exists an edge $e\in E$ with $s(e)=v_{\mathrm{prev}}$, $r(e)=v_{\mathrm{curr}}$, and
+$\mathcal{L}(e)=x_M$.
+\end{enumerate}
+Because $\Gamma$ is defined solely by forbidden words of lengths $M$ and $M+1$, it is an $M$-step SFT (automatically
+$\sigma$-invariant and closed in $\widehat{A}^{\mathbb{M}}$).
+
+We claim $\Psi(\Gamma)=X_{\mathcal{H}}$. First let $\hat{x}\in\Gamma$ and $x=\Psi(\hat{x})$. For every $t\in\mathbb{M}$
+such that $[t-M+1,t]\subseteq\mathbb{M}$ (all $t\in\mathbb{Z}$ if $\mathbb{M}=\mathbb{Z}$, and all $t\ge M-1$ if
+$\mathbb{M}=\mathbb{N}_0$), rule~\textup{(L1)} on $[t-M+1,t]$ yields a vertex
+$v_t\in T_{\mathcal{H}}(x_{t-M+1}\cdots x_t)$. For every $t$ with $[t-M,t]\subseteq\mathbb{M}$, rule~\textup{(L2)} on
+$[t-M,t]$ furnishes an edge $e_t\in E$ with $s(e_t)=v_{t-1}$, $r(e_t)=v_t$, and $\mathcal{L}(e_t)=x_t$. When
+$\mathbb{M}=\mathbb{Z}$, $(e_t)_{t\in\mathbb{Z}}$ is a bi-infinite path in $\mathcal{H}$ presenting $x$. When
+$\mathbb{M}=\mathbb{N}_0$, the condition $v_{M-1}\in T_{\mathcal{H}}(x_0\cdots x_{M-1})$ at $t=M-1$ guarantees a finite
+path $e_0,\dots,e_{M-1}$ in $\mathcal{H}$ with $\mathcal{L}(e_0\cdots e_{M-1})=x_0\cdots x_{M-1}$ and
+$r(e_{M-1})=v_{M-1}$; concatenating $(e_0,\dots,e_{M-1})$ with $(e_t)_{t\ge M}$ produces a right-infinite path in
+$\mathcal{H}$ presenting $x$. Thus $\Psi(\Gamma)\subseteq X_{\mathcal{H}}$.
+
+Conversely, let $x\in X_{\mathcal{H}}$ and choose a presenting path $(e_t)_{t\in\mathbb{M}}$ in $\mathcal{H}$ with
+$v_t:=r(e_t)$. For each $i\in\mathbb{M}$ and $j\in\{0,\dots,M-1\}$, set $t=i+j$ and define
+\[
+  u^{(i)}_j\ :=\ \begin{cases}
+    v_t & \text{if }[t-M+1,t]\subseteq\mathbb{M}\text{ and }\iota(x_{t-M+1}\cdots x_t)=M-1-j,\\
+    \bot & \text{otherwise.}
+  \end{cases}
+\]
+Observe that whenever $u^{(i)}_j=v_t\neq\bot$, the window $w=x_{t-M+1}\cdots x_t\in W_M(\Lambda)$ attains its maximum
+rank at offset $p^*=M-1-j$, i.e., at site $t-M+1+p^*=t-j=i$, so $\max_q\rk(w_q)=\rk(x_i)$ and
+$v_t=r(e_t)\in T_{\mathcal{H}}(w)\subseteq U(x_i)$. Hence $\hat{x}_i:=(x_i,u^{(i)}_0,\dots,u^{(i)}_{M-1})\in\widehat{A}$
+for every $i\in\mathbb{M}$. Notice that for every window $[t-M+1,t]\subseteq\mathbb{M}$ and every
+$p\in\{0,\dots,M-1\}$, the site $i=t-M+1+p$ and slot $j=M-1-p$ satisfy $i+j=t$ (so no two distinct endpoints $t\neq t'$
+ever collide at the same site-slot pair, \cref{fig:constructions}(a)). Consequently, rule~\textup{(L1)} holds on every
+length-$M$ window $[t-M+1,t]\subseteq\mathbb{M}$ and extracts exactly $v_t=r(e_t)$. On every length-$(M+1)$ window
+$[t-M,t]\subseteq\mathbb{M}$, the edge $e_t\in E$ has $s(e_t)=r(e_{t-1})=v_{t-1}$, $r(e_t)=v_t$, and
+$\mathcal{L}(e_t)=x_t$, so rule~\textup{(L2)} holds. Thus $\hat{x}\in\Gamma$ and $\Psi(\hat{x})=x$, proving
+$X_{\mathcal{H}}=\Psi(\Gamma)$. By \cref{lem:closed}, $\Lambda=X_{\mathcal{H}}$ is automatically closed, establishing
+\textup{(i)}.
+
+\medskip
+\noindent\emph{Step~3: $\textup{(iii)}\Rightarrow\textup{(i)}$.}
+Assume $\Lambda=X_{\mathcal{G}}\neq\varnothing$ with $|I_{\mathcal{G}}(w)|<\infty$ for all $w\in W_M(\Lambda)$. Using
+the exact same ranking $\rk$ and leftmost max-rank offset $\iota(w)$ from \eqref{eq:iota}, replace $T_{\mathcal{H}}(w)$
+by $I_{\mathcal{G}}(w)$ in \eqref{eq:Ua} to form finite vertex pools $U'(a)$ and $\widehat{A}'=\bigsqcup_{a\in A}
+\{a\}\times(U'(a)\cup\{\bot\})^M$. Define the $M$-step SFT $\Gamma'\subseteq(\widehat{A}')^{\mathbb{M}}$ by the
+symmetric local rules:
+\begin{itemize}
+\item \textup{(L1$'$)} on $\hat{x}_0\cdots\hat{x}_{M-1}$ with $w=x_0\cdots x_{M-1}$ and $p^*=\iota(w)$, require
+$w\in W_M(\Lambda)$, $u^{(p^*)}_{p^*}\in I_{\mathcal{G}}(w)$, and $u^{(p)}_p=\bot$ for all $p\neq p^*$;
+\item \textup{(L2$'$)} on $\hat{x}_0\cdots\hat{x}_M$, require an edge $e\in E(\mathcal{G})$ from the vertex
+$v_{\mathrm{curr}}\in I_{\mathcal{G}}(x_0\cdots x_{M-1})$ to $v_{\mathrm{next}}\in I_{\mathcal{G}}(x_1\cdots x_M)$ with
+$\mathcal{L}(e)=x_0$.
+\end{itemize}
+Here site $i$ with slot $k\in\{0,\dots,M-1\}$ addresses the forward window $[t,t+M-1]$ starting at $t=i-k$, again with
+no collisions. For every $\hat{x}\in\Gamma'$ and every $t\in\mathbb{M}$ (with no boundary prefix needed even when
+$\mathbb{M}=\mathbb{N}_0$, since $[t,t+M]\subseteq\mathbb{M}$ for all $t\ge0$), rule~\textup{(L2$'$)} produces edges
+$e_t$ from $v_t$ to $v_{t+1}$ labeled $x_t$, giving $\Psi(\Gamma')\subseteq X_{\mathcal{G}}$. Conversely, any
+presenting path $(e_t)_{t\in\mathbb{M}}$ of $x\in X_{\mathcal{G}}$ lifts via $u^{(i)}_k=s(e_{i-k})$ when
+$i-k\in\mathbb{M}$ and $\iota(x_{i-k}\cdots x_{i-k+M-1})=k$ (and $\bot$ otherwise), giving $X_{\mathcal{G}}\subseteq
+\Psi(\Gamma')$. Again \cref{lem:closed} gives closedness and~\textup{(i)}.
+
+\medskip
+\noindent\emph{Step~4: $\textup{(iv)}\Rightarrow\textup{(ii)}$.}
+If $\Lambda$ is a shift space and $|T_{\mathcal{G}_{\mathcal{F}}}(w)|<\infty$ for all $w\in W_M(\Lambda)$, then
+\cref{lem:follower} yields $\Lambda=X_{\mathcal{G}_{\mathcal{F}}}$, so taking $\mathcal{H}=\mathcal{G}_{\mathcal{F}}$
+directly gives~\textup{(ii)}.
+
+\medskip
+\noindent\emph{Step~5: $\textup{(v)}\Rightarrow\textup{(iii)}$.}
+Assume $\Lambda$ is a shift space and $\Lambda^{[M+1]}=X_{\widehat{\mathcal{G}}}$ for a directed labeled graph
+$\widehat{\mathcal{G}}=(\widehat{V},\widehat{E},\hat{s},\hat{r},\widehat{\mathcal{L}})$ in which
+$|\widehat{\mathcal{L}}^{-1}(w)|<\infty$ for every $w\in W_{M+1}(\Lambda)$. Let $\widehat{\mathcal{G}}_{\mathrm{act}}$
+be the active subgraph retaining only vertices and edges that lie on at least one $\mathbb{M}$-infinite path in
+$\widehat{\mathcal{G}}$. Then $X_{\widehat{\mathcal{G}}_{\mathrm{act}}}=X_{\widehat{\mathcal{G}}}=\Lambda^{[M+1]}$,
+and every finite path $\pi=(e_0,\dots,e_M)$ in $\widehat{\mathcal{G}}_{\mathrm{act}}$ extends to an
+$\mathbb{M}$-infinite path $\tilde{\pi}$ in $\widehat{\mathcal{G}}_{\mathrm{act}}$ (when $\mathbb{M}=\mathbb{Z}$,
+every vertex of $\widehat{\mathcal{G}}_{\mathrm{act}}$ has in-degree and out-degree at least $1$; when
+$\mathbb{M}=\mathbb{N}_0$, every vertex lies on a right-infinite path and hence has out-degree at least $1$, so $\pi$
+extends forward to a right-infinite path starting with $e_0,\dots,e_M$).
+
+Define $\mathcal{G}$ on the same underlying directed graph as $\widehat{\mathcal{G}}_{\mathrm{act}}$ with single-letter
+label map $\mathcal{L}(e):=(\widehat{\mathcal{L}}(e))_0\in A$ (the first letter of the $(M+1)$-block
+$\widehat{\mathcal{L}}(e)$). Every $\mathbb{M}$-infinite path $(e_t)_{t\in\mathbb{M}}$ in
+$\widehat{\mathcal{G}}_{\mathrm{act}}$ has $\widehat{\mathcal{G}}$-label sequence $(x_t\cdots x_{t+M})_{t\in\mathbb{M}}$
+for a unique $x\in\Lambda$, so its $\mathcal{G}$-label sequence is $x$; conversely every $x\in\Lambda$ lifts to
+$x^{[M+1]}\in X_{\widehat{\mathcal{G}}_{\mathrm{act}}}$. Hence $X_{\mathcal{G}}=\Lambda$. Now take any
+$w=w_0\cdots w_M\in W_{M+1}(\Lambda)$ and any length-$(M+1)$ path $\pi=(e_0,\dots,e_M)$ in $\mathcal{G}$ with
+$\mathcal{L}(e_0)\cdots\mathcal{L}(e_M)=w$. Extending $\pi$ to an $\mathbb{M}$-infinite path $\tilde{\pi}$ in
+$\widehat{\mathcal{G}}_{\mathrm{act}}$, its $\widehat{\mathcal{G}}$-label sequence belongs to $\Lambda^{[M+1]}$, so
+there exists $x\in\Lambda$ with $\widehat{\mathcal{L}}(e_j)=x_j\cdots x_{j+M}$ for $0\le j\le M$. Reading first letters
+gives $x_j=\mathcal{L}(e_j)=w_j$ for all $0\le j\le M$, forcing $\widehat{\mathcal{L}}(e_0)=w_0\cdots w_M=w$. Therefore
+$s(\pi)=\hat{s}(e_0)\in\{\hat{s}(e):e\in E(\widehat{\mathcal{G}}_{\mathrm{act}}),\ \widehat{\mathcal{L}}(e)=w\}$, and
+consequently $|I_{\mathcal{G}}(w)|\le|\widehat{\mathcal{L}}^{-1}(w)|<\infty$ for every $w\in W_{M+1}(\Lambda)$. This
+establishes~\textup{(iii)} (with window length $M+1$) and completes the proof of \cref{thm:countable}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:uniform}]
+\leavevmode\phantomsection\label{def:etaw}%
+Suppose~\textup{(a)} holds: $\Lambda=X_{\mathcal{H}}$ with $|T_{\mathcal{H}}(w)|\le K$ for all $w\in W_M(\Lambda)$.
+Rather than storing vertices directly, exploit the fact that the length-$M$ window already reveals the word $w$. For
+each word $w\in W_M(\Lambda)$, fix a bijection
+\[
+  \eta_w\colon\bigl\{1,2,\dots,|T_{\mathcal{H}}(w)|\bigr\}\xrightarrow{\ \sim\ }T_{\mathcal{H}}(w).
+\]
+Set $\widehat{A}:=A\times\{1,\dots,K\}$ and let $\Psi\colon\widehat{A}^{\mathbb{M}}\to A^{\mathbb{M}}$ be the
+$1$-block coordinate projection $\psi(a,c)=a$, which has exact fiber size $|\psi^{-1}(a)|=K$ for every $a\in A$
+(requiring no countability of $A$). Define an $M$-step SFT $\Gamma\subseteq\widehat{A}^{\mathbb{M}}$ by two local rules:
+\begin{enumerate}
+\item[\textup{(U1)}] A length-$M$ word $(x_0,c_0)\cdots(x_{M-1},c_{M-1})$ is allowed if and only if
+$w=x_0\cdots x_{M-1}\in W_M(\Lambda)$ and $1\le c_{M-1}\le|T_{\mathcal{H}}(w)|$.
+\item[\textup{(U2)}] A length-$(M+1)$ word $(x_0,c_0)\cdots(x_M,c_M)$ satisfying \textup{(U1)} on both length-$M$
+subwords is allowed if and only if there exists $e\in E(\mathcal{H})$ with
+$s(e)=\eta_{x_0\cdots x_{M-1}}(c_{M-1})$, $r(e)=\eta_{x_1\cdots x_M}(c_M)$, and $\mathcal{L}(e)=x_M$.
+\end{enumerate}
+If $((x_t,c_t))_{t\in\mathbb{M}}\in\Gamma$, setting $v_t:=\eta_{x_{t-M+1}\cdots x_t}(c_t)$ whenever
+$[t-M+1,t]\subseteq\mathbb{M}$ gives edges $e_t$ from $v_{t-1}$ to $v_t$ labeled $x_t$ (together with a prefix path
+$e_0,\dots,e_{M-1}$ ending at $v_{M-1}$ when $\mathbb{M}=\mathbb{N}_0$), so $x\in X_{\mathcal{H}}$. Conversely, given
+$x\in X_{\mathcal{H}}$ with presenting path $(e_t)_{t\in\mathbb{M}}$ and $v_t=r(e_t)$, define
+$c_t:=\eta_{x_{t-M+1}\cdots x_t}^{-1}(v_t)\in\{1,\dots,K\}$ whenever $[t-M+1,t]\subseteq\mathbb{M}$, and set $c_t:=1$
+for $0\le t<M-1$ when $\mathbb{M}=\mathbb{N}_0$. Because rules~\textup{(U1)} and~\textup{(U2)} inspect only the last
+coordinate $c_{M-1}$ of each length-$M$ window and the last two coordinates $c_{M-1},c_M$ of each length-$(M+1)$
+window, the boundary choices $c_0,\dots,c_{M-2}$ on $\mathbb{N}_0$ are unconstrained, and
+$((x_t,c_t))_{t\in\mathbb{M}}\in\Gamma$ lifts $x$. Thus $\Psi(\Gamma)=X_{\mathcal{H}}$, which is a shift space by
+\cref{lem:closed} (valid for arbitrary $A$) and a $1$-block sofic shift of order at most $K$.
+
+Case~\textup{(b)} follows symmetrically by fixing bijections $\tilde{\eta}_w\colon\{1,\dots,|I_{\mathcal{G}}(w)|\}
+\xrightarrow{\sim}I_{\mathcal{G}}(w)$, checking $1\le c_0\le|I_{\mathcal{G}}(x_0\cdots x_{M-1})|$ on length-$M$
+windows, and requiring an edge labeled $x_0$ from $\tilde{\eta}_{x_0\cdots x_{M-1}}(c_0)$ to
+$\tilde{\eta}_{x_1\cdots x_M}(c_1)$ on length-$(M+1)$ windows (with no boundary coordinates at all on $\mathbb{N}_0$).
+Case~\textup{(c)} reduces immediately to~\textup{(a)} via \cref{lem:follower}. Finally, the converse bounds $k^M$,
+$k^M$, and $2^{k^M}-1$ follow from Step~1 of \cref{thm:countable} (and~\cite[Theorems~7.4 and~7.9]{Sob22,Sob25}),
+since $|\psi^{-1}(w)|\le k^M$ for every $w\in W_M(\Lambda)$ when $|\psi^{-1}(a)|\le k$ for all $a\in A$.
+\end{proof}
+
+\section{Uncountable separation and sharpness}\label{sec:uncountable}
+
+We now construct the uncountable counterexample proving \cref{thm:uncountable}, showing simultaneously that
+countability is indispensable in \cref{thm:countable} and that conditions~(D1)--(D3) in Sobottka's corrected
+Corollary~6.6~\cite{Sob25} are genuinely necessary.
+
+\begin{proof}[Proof of \cref{thm:uncountable}]
+\leavevmode\phantomsection\label{def:Nab}%
+Pick a distinguished symbol $*\in A$ and an uncountable subset $B\subseteq A\setminus\{*\}$ equipped with a strict
+total order $<$ and a function $N\colon\{(\alpha,\beta)\in B^2:\alpha<\beta\}\to\mathbb{N}_+$ satisfying the following
+\emph{square-unboundedness property}:
+\begin{equation}\label{eq:unb}
+  \text{for every uncountable subset }S\subseteq B,\qquad
+  \sup\bigl\{N(\alpha,\beta):\alpha,\beta\in S,\ \alpha<\beta\bigr\}\ =\ \infty.
+\end{equation}
+Such a triple $(B,<,N)$ exists inside every uncountable alphabet $A$:
+\begin{itemize}
+\item \emph{General uncountable $A$ ($|A|\ge\aleph_1$, no Continuum Hypothesis needed):} Pick a subset
+$B=\{\gamma_\xi:\xi<\omega_1\}\subseteq A\setminus\{*\}$ well-ordered in order type $\omega_1$ (the first uncountable
+ordinal). For every ordinal $\eta<\omega_1$, the predecessor set $\{\xi:\xi<\eta\}$ is countable, so fix an injection
+$f_\eta\colon\{\xi:\xi<\eta\}\hookrightarrow\mathbb{N}_+$ and set $N(\gamma_\xi,\gamma_\eta):=f_\eta(\xi)$. For any
+uncountable $S\subseteq B$, the $\omega$-th element $\gamma_\eta\in S$ has infinitely many predecessors
+$\gamma_{\xi_1},\gamma_{\xi_2},\dots\in S$, and since $f_\eta$ is injective the integers
+$N(\gamma_{\xi_r},\gamma_\eta)$ are pairwise distinct and hence unbounded. Moreover, writing $0_B=\gamma_0$ for the
+minimum element of $B$, every $\beta\in B\setminus\{0_B\}$ satisfies $0_B<\beta$.
+\item \emph{Explicit choice-free realization when $|A|\ge 2^{\aleph_0}$:} Identify $B$ with $\{0,1\}^{\mathbb{N}_0}$
+under lexicographic order $<$ (with minimum $0_B=0^{\infty}$), and define for $\alpha<\beta$ in $B$
+\[
+  N(\alpha,\beta)\ :=\ 1+\min\bigl\{k\in\mathbb{N}_0:\alpha_k\neq\beta_k\bigr\}\ \in\ \mathbb{N}_+.
+\]
+For any infinite (in particular, uncountable) $S\subseteq B$ and any integer $L\ge1$, the pigeonhole principle on the
+$2^L$ binary prefixes of length $L$ yields distinct $\alpha<\beta$ in $S$ agreeing on $[0,L-1]$, so
+$N(\alpha,\beta)>L$.
+\end{itemize}
+
+For each ordered pair $\alpha<\beta$ in $B$, define the finite block
+$b(\alpha,\beta):=*(\alpha\beta\beta)^{N(\alpha,\beta)}$ of length $3N(\alpha,\beta)+1\ge4$. Let
+\phantomsection\label{def:Lambdaprime}$\Lambda'\subseteq A^{\mathbb{M}}$ be the set of all sequences $x\in A^{\mathbb{M}}$
+occurring as factors of bi-infinite concatenations of blocks $b(\alpha,\beta)$: specifically, when
+$\mathbb{M}=\mathbb{Z}$, $\Lambda'$ consists of all bi-infinite concatenations of blocks $b(\alpha,\beta)$ (shifted by
+arbitrary offsets), and when $\mathbb{M}=\mathbb{N}_0$, $\Lambda'$ consists of all right-infinite tails of such
+bi-infinite concatenations.
+
+\medskip
+\noindent\emph{Step~1: $\Lambda'$ is a closed shift space.}
+Clearly $\Lambda'$ is $\sigma$-invariant. Suppose $(x^{(k)})_{k\ge1}$ in $\Lambda'$ converges coordinatewise to
+$x\in A^{\mathbb{M}}$. Every finite factor of $x$ occurs in $x^{(k)}$ for large $k$ and therefore lies in the language
+of concatenations of blocks $b(\alpha,\beta)$. If $x$ contained no occurrence of $*$ on some right ray $[t_0,\infty)$
+(or, when $\mathbb{M}=\mathbb{Z}$, on some left ray $(-\infty,t_0]$), then the length-$4$ word $x_{t_0}\cdots
+x_{t_0+3}$ would contain no $*$ and thus would be a factor of $(\alpha\beta\beta)^{N(\alpha,\beta)}$ for a unique pair
+$\alpha<\beta$ (since the three $*$-free length-$4$ patterns $\alpha\beta\beta\alpha$, $\beta\beta\alpha\beta$, and
+$\beta\alpha\beta\beta$ uniquely identify both $\alpha$ and $\beta$). Matching $x^{(k)}$ on
+$[t_0,\,t_0+3N(\alpha,\beta)+3]$ for large $k$ forces a $*$ inside that interval, a contradiction. Hence the occurrences
+of $*$ in $x$ partition $x$ into valid blocks $b(\alpha,\beta)$ (plus, on $\mathbb{N}_0$, a valid suffix of a block
+$b(\alpha,\beta)$ before the first $*$), so $x\in\Lambda'$.
+
+\medskip
+\noindent\emph{Step~2: Proof of \textup{(i)} ($\Lambda'$ is a sofic shift of order $3$).}
+\leavevmode\phantomsection\label{def:Sigma3}%
+Define the lifted alphabet
+\[
+  \Sigma\ :=\ \bigl\{(*,S)\bigr\}\ \sqcup\ \bigl(B\times\{L\}\bigr)\ \sqcup\
+  \bigl((B\setminus\{0_B\})\times\{R\}\bigr)\ \sqcup\ \bigl(\mathbb{N}_+\times\{C\}\bigr),
+\]
+where the four tags $S,L,R,C$ mark stars, first letters, second letters, and countdown counters, respectively
+(\cref{fig:constructions}(b)). Let $\Gamma\subseteq\Sigma^{\mathbb{M}}$ be the $3$-step SFT defined by allowing only
+words of lengths $2$, $3$, and $4$ satisfying:
+\begin{enumerate}
+\item[\textup{(G2)}] \emph{Length $2$ (tag cycle):} $(*,S)\to(\alpha,L)$, $(\alpha,L)\to(n,C)$, $(n,C)\to(\beta,R)$,
+and $(\beta,R)\to(*,S)$ or $(\alpha,L)$.
+\item[\textup{(G3)}] \emph{Length $3$ (pair bounds and termination):} $((\alpha,L),(n,C),(\beta,R))$ requires
+$\alpha<\beta$ and $1\le n\le N(\alpha,\beta)$; $((n,C),(\beta,R),(*,S))$ requires $n=1$; and
+$((n,C),(\beta,R),(\alpha,L))$ requires $\alpha<\beta$ and $2\le n\le N(\alpha,\beta)$.
+\item[\textup{(G4)}] \emph{Length $4$ (initialization, decrement, and persistence):}
+the word $((*,S),\,(\alpha,L),\,(n,C),\,(\beta,R))$ requires $\alpha<\beta$ and $n=N(\alpha,\beta)$;
+$((n,C),\,(\beta,R),\,(\alpha,L),\,(m,C))$ requires $m=n-1$;
+$((\alpha,L),\,(n,C),\,(\beta,R),\,(\alpha',L))$ requires $\alpha'=\alpha$; and
+$((\beta,R),\,(\alpha,L),\,(m,C),\,(\beta',R))$ requires $\beta'=\beta$, $\alpha<\beta$, and
+$1\le m\le N(\alpha,\beta)-1$.
+\end{enumerate}
+Note that $\Gamma$ is a $3$-step SFT (all forbidden words have length at most $4$). Define a $2$-block map
+$\Phi\colon\Gamma\to A^{\mathbb{M}}$ using coordinates $\{0,1\}\subset\mathbb{M}$ by specifying the preimage cylinder
+sets
+\begin{equation}\label{eq:Phi3}
+  C_*\ :=\ \bigl[y_0=(*,S)\bigr]_\Gamma,\qquad
+  C_a\ :=\ \bigl[y_0=(a,L)\bigr]_\Gamma\ \cup\ \bigl[y_0=(a,R)\bigr]_\Gamma\ \cup\ \bigl[y_1=(a,R)\bigr]_\Gamma
+\end{equation}
+for every $a\in B$ (omitting $[y_0=(0_B,R)]_\Gamma$ and $[y_1=(0_B,R)]_\Gamma$ when $a=0_B$). By~\textup{(G2)},
+for any $y\in\Gamma$, the tag of $y_1$ is $R$ if and only if the tag of $y_0$ is $C$, so the sets
+$\{C_*\}\cup\{C_a:a\in B\}$ partition $\Gamma$: specifically, $(*,S)\mapsto*$, $(\alpha,L)\mapsto\alpha$,
+$(n,C)\mapsto\beta$ (reading $y_1=(\beta,R)$), and $(\beta,R)\mapsto\beta$. Each $C_x$ is a union of at most $3$
+cylinders on $\{0,1\}$, so $\Phi$ is a locally bounded finite-to-one SBC of order $3$.
+
+We verify $\Phi(\Gamma)=\Lambda'$. Every concatenation of blocks $b(\alpha,\beta)$ lifts to $\Gamma$ by replacing
+each block $*(\alpha\beta\beta)^N$ ($N=N(\alpha,\beta)$) with
+\[
+  (*,S),\ (\alpha,L),\ (N,C),\ (\beta,R),\ (\alpha,L),\ (N-1,C),\ (\beta,R),\ \dots,\ (\alpha,L),\ (1,C),\ (\beta,R),
+\]
+which obeys \textup{(G2)}--\textup{(G4)} everywhere and maps under $\Phi$ to $*(\alpha\beta\beta)^N$. Conversely, take
+any $y\in\Gamma$. Whenever $y$ enters $(*,S)$, rules~\textup{(G2)}--\textup{(G4)} deterministically force a pair
+$\alpha<\beta$ and a countdown $n=N(\alpha,\beta),N(\alpha,\beta)-1,\dots,1$ with $(\alpha,\beta)$ held constant until
+the next $(*,S)$, projecting under $\Phi$ to the exact block $b(\alpha,\beta)$. Furthermore, no $y\in\Gamma$ can avoid
+$(*,S)$ indefinitely: going forward, each counter $n\le N(\alpha,\beta)$ drops by $1$ every $3$ steps and hits
+$(1,C),(\beta,R),(*,S)$; going backward when $\mathbb{M}=\mathbb{Z}$, each counter rises by $1$ every $3$ steps while
+keeping $(\alpha,\beta)$ constant and cannot exceed $N(\alpha,\beta)$ by~\textup{(G3)}, so it hits
+$(N(\alpha,\beta),C)$ preceded by $(*,S)$ (it cannot be preceded by $(N(\alpha,\beta)+1,C)$). On
+$\mathbb{M}=\mathbb{N}_0$, the boundary starts $y_0=(*,S)$, $y_0=(\alpha,L)$, $y_0=(n,C)$ (using $\beta\neq 0_B$ so
+$0_B<\beta$ exists when $n=1$), and $y_0=(\beta,R)$ (using $m\le N(\alpha,\beta)-1$ in~\textup{(G4)} to rule out an
+extra leading $\beta$ before $N(\alpha,\beta)$ full triples) all yield valid suffixes of a block $b(\alpha,\beta)$
+followed by full blocks. Hence $\Phi(\Gamma)=\Lambda'$, proving~\textup{(i)}.
+
+\medskip
+\noindent\emph{Step~3: Proof of \textup{(ii)} (finite terminal sets in $\mathcal{G}_{\mathcal{F}}$).}
+Take any length-$4$ word $w=w_0w_1w_2w_3\in W_4(\Lambda')$. Since consecutive stars are separated by at least $3$
+letters, $w$ contains at most one $*$. If $w$ contains $*$, then the suffix of $w$ from its $*$ onward is one of
+$*$, $*\alpha$, $*\alpha\beta$, or $*\alpha\beta\beta$; because blocks following $*$ are independent of the past
+preceding $*$, every prefix $v$ with $vw\in W(\Lambda')$ produces the same follower set $V(vw)=V(\text{suffix of }w)$,
+so $|T_{\mathcal{G}_{\mathcal{F}}}(w)|=1$. If $w$ contains no $*$, then $w$ is one of the three patterns
+$\alpha\beta\beta\alpha$, $\beta\beta\alpha\beta$, or $\beta\alpha\beta\beta$ for a unique pair $\alpha<\beta$ with
+$N:=N(\alpha,\beta)\ge 2$ (as any $*$-free length-$4$ factor requires $3N\ge4$). Inside a block
+$*(\alpha\beta\beta)^N$, the word $w$ can terminate at $N-1$ distinct positions, indexed by
+$k\in\{k_{\min},\dots,k_{\max}\}$ ($k_{\min}=1,k_{\max}=N-1$ for $\alpha\beta\beta\alpha$ and $\beta\beta\alpha\beta$,
+and $k_{\min}=2,k_{\max}=N$ for $\beta\alpha\beta\beta$), with corresponding exact-phase follower sets $F_k$. For any
+word $u=vw\in W(\Lambda')$ ending in $w$, there are two possibilities: if $u$ contains $*$, then its suffix after the
+last $*$ determines a unique phase $k\in\{k_{\min},\dots,k_{\max}\}$, giving $V(u)=F_k$ (at most $N-1$ sets); if $u$
+contains no $*$, then $u$ occurs inside $(\alpha\beta\beta)^N$ ending at phase $k$ if and only if the position of $w$'s
+end at phase $k$ is at least $|u|$, so the set of admissible end-phases is a nonempty upper interval
+$\{m,m+1,\dots,k_{\max}\}$ for some $m\in\{k_{\min},\dots,k_{\max}\}$, giving $V(u)=\bigcup_{k=m}^{k_{\max}}F_k$.
+When $m=k_{\max}$ this coincides with $F_{k_{\max}}$, leaving at most $N-2$ additional union sets. Hence
+$|T_{\mathcal{G}_{\mathcal{F}}}(w)|\le(N-1)+(N-2)=2N(\alpha,\beta)-3<\infty$ (in fact equality holds, because each
+$F_k$ is uniquely separated by its shortest $*$-terminated tail). By \cref{lem:follower},
+$X_{\mathcal{G}_{\mathcal{F}}}=\Lambda'$, proving~\textup{(ii)}.
+
+\medskip
+\noindent\emph{Step~4: Proof of \textup{(iii)} ($\Lambda'$ is not $1$-block weakly sofic).}
+Suppose for contradiction that $\Lambda'=\Psi(\Gamma_1)$ where $\Gamma_1\subseteq\widehat{A}_1^{\mathbb{M}}$ is an
+$m$-step SFT ($m\ge1$) and $\Psi$ is a $1$-block SBC with finite-to-one letter map $\psi\colon W_1(\Gamma_1)\to A$.
+Because $B$ is uncountable and $\mathbb{N}_+$ is countable, the pigeonhole principle provides an integer $K\ge1$ such
+that the set $S_K:=\{a\in B:|\psi^{-1}(a)|\le K\}$ is uncountable. By \eqref{eq:unb}, choose $\alpha<\beta$ in $S_K$
+such that
+\[
+  N\ :=\ N(\alpha,\beta)\ >\ K^m+m.
+\]
+Consider $x=(*(\alpha\beta\beta)^N)^{\mathbb{M}}\in\Lambda'$ (with $x_0=*$, $x_{3N+1}=*$, and
+$x_{3r-2}x_{3r-1}x_{3r}=\alpha\beta\beta$ for $1\le r\le N$), and pick a lift $y\in\Gamma_1$ with $\Psi(y)=x$. For
+each $r\in\{1,\dots,N-m\}$, consider the length-$m$ subword
+\[
+  u_r\ :=\ y_{3r-2}\,y_{3r-1}\cdots y_{3r-2+m-1}\ \in\ \widehat{A}_1^m.
+\]
+Every coordinate of $u_r$ lies in $[1,3N]$, where $x_j\in\{\alpha,\beta\}$, so each letter of $u_r$ belongs to
+$\psi^{-1}(\alpha)$ or $\psi^{-1}(\beta)$ according to $j\bmod 3$. Since $|\psi^{-1}(\alpha)|\le K$ and
+$|\psi^{-1}(\beta)|\le K$, there are at most $K^m$ possible values for $u_r$. Because $N-m>K^m$, there exist
+$1\le r_1<r_2\le N-m$ such that $u_{r_1}=u_{r_2}$. Put $t_1=3r_1-2$ and $t_2=3r_2-2$, and define $\tilde{y}\in
+\widehat{A}_1^{\mathbb{M}}$ by deleting the block $[t_1,t_2-1]$:
+\[
+  \tilde{y}_i\ :=\ \begin{cases}
+    y_i & \text{if }i<t_1,\\
+    y_{i+(t_2-t_1)} & \text{if }i\ge t_1.
+  \end{cases}
+\]
+Check every length-$(m+1)$ window $\tilde{y}_{[s,s+m]}$ ($[s,s+m]\subseteq\mathbb{M}$): if $s\le t_1-1$, then
+$s+m\le t_1+m-1$, and since $\tilde{y}_i=y_{i+(t_2-t_1)}=y_i$ for all $i\in[t_1,t_1+m-1]$ (by $u_{r_1}=u_{r_2}$), we
+have $\tilde{y}_{[s,s+m]}=y_{[s,s+m]}\in W_{m+1}(\Gamma_1)$; if $s\ge t_1$, then
+$\tilde{y}_{[s,s+m]}=y_{[s+(t_2-t_1),\,s+m+(t_2-t_1)]}\in W_{m+1}(\Gamma_1)$. Because $\Gamma_1$ is an $m$-step SFT,
+$\tilde{y}\in\Gamma_1$. Yet its $1$-block image $\Psi(\tilde{y})\in\Lambda'$ contains the factor
+$*(\alpha\beta\beta)^{N-(r_2-r_1)}*$ between coordinates $0$ and $3(N-(r_2-r_1))+1$, with
+$1\le m\le N-(r_2-r_1)<N=N(\alpha,\beta)$, contradicting the definition of $\Lambda'$. This proves~\textup{(iii)}.
+
+Finally, for the disjoint-orbit variant, set
+\[
+  \Lambda_{\mathrm{per}}\ :=\ \bigsqcup_{\alpha<\beta}
+  \bigl\{\sigma^j\bigl((*(\alpha\beta)^{N(\alpha,\beta)})^{\mathbb{M}}\bigr):0\le j\le 2N(\alpha,\beta)\bigr\}.
+\]
+Every length-$3$ word in $W_3(\Lambda_{\mathrm{per}})$ contains both $\alpha$ and
+$\beta$ and uniquely determines $(\alpha,\beta)$, so $\Lambda_{\mathrm{per}}$ is closed and its disjoint-cycle
+presentation $\mathcal{H}=\bigsqcup_{\alpha<\beta}C_{\alpha,\beta}$ satisfies both
+$|T_{\mathcal{H}}(w)|\le 2N(\alpha,\beta)+1<\infty$ and $|I_{\mathcal{H}}(w)|\le 2N(\alpha,\beta)+1<\infty$ for all
+$w\in W_3(\Lambda_{\mathrm{per}})$, while the identical pumping argument on $u_r=y_{[2r-1,2r-2+m]}$ rules out any
+$1$-block locally finite-to-one SFT presentation.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:sharp}]
+For~\textup{(i)}, $\Lambda_{\mathrm{const}}=\{a^{\mathbb{M}}:a\in\mathbb{N}_+\}$ is presented by the graph
+$\mathcal{H}$ with vertices $\mathbb{N}_+$ and one self-loop labeled $a$ at vertex $a$ ($|T_{\mathcal{H}}(a)|=
+|I_{\mathcal{H}}(a)|=1$, a $1$-step Markov shift). Suppose $\Lambda_{\mathrm{const}}=\Psi(\Gamma)$ where
+$\Gamma=X_{\mathcal{F}}\subseteq\widehat{A}^{\mathbb{M}}$ is defined by a \emph{finite list} $\mathcal{F}$ of
+forbidden words and $\Psi$ is a $1$-block SBC induced by $\psi\colon\widehat{A}\to\mathbb{N}_+$. Let
+$E_{\mathcal{F}}\subset\widehat{A}$ be the finite set of symbols occurring in words of $\mathcal{F}$. Then
+$\psi(E_{\mathcal{F}})\subset\mathbb{N}_+$ is finite, so we may pick two distinct letters
+$c_1,c_2\in\mathbb{N}_+\setminus\psi(E_{\mathcal{F}})$. Since $c_1^{\mathbb{M}},c_2^{\mathbb{M}}\in\Psi(\Gamma)$,
+there exist $y^{(1)},y^{(2)}\in\Gamma$ with $\psi(y^{(1)}_0)=c_1$ and $\psi(y^{(2)}_0)=c_2$. Put $e_1=y^{(1)}_0$ and
+$e_2=y^{(2)}_0$; then $e_1,e_2\notin E_{\mathcal{F}}$. Consequently, the alternating sequence
+$y=(e_1e_2)^{\mathbb{M}}\in\widehat{A}^{\mathbb{M}}$ contains no letter from $E_{\mathcal{F}}$, hence no forbidden
+word from $\mathcal{F}$, so $y\in\Gamma$. Yet $\Psi(y)=(c_1c_2)^{\mathbb{M}}\notin\Lambda_{\mathrm{const}}$, a
+contradiction.
+
+For~\textup{(ii)}, $\Lambda_{\mathrm{sq}}\subseteq\{0,1\}^{\mathbb{M}}$ is a shift space over the finite alphabet
+$\{0,1\}$. If $\Lambda_{\mathrm{sq}}=\Psi(\Gamma)$ for an SFT $\Gamma$ and a $1$-block locally finite-to-one SBC
+$\Psi$ induced by $\psi\colon W_1(\Gamma)\to\{0,1\}$, then $W_1(\Gamma)=\psi^{-1}(0)\cup\psi^{-1}(1)$ is a union of
+two finite fibers and hence finite (on both $\mathbb{N}_0$ and $\mathbb{Z}$), so $\Gamma$ is a classical finite-alphabet
+SFT and $\Lambda_{\mathrm{sq}}$ is classically sofic with finitely many follower sets. However,
+for every integer $k\ge1$, $0^r1\in V(10^k)$ if and only if $k+r$ is a perfect square, so the follower sets
+$\{V(10^k):k\ge1\}$ are pairwise distinct (for $k_1<k_2$, pick $m$ large enough that $m^2-k_1$ is not a square gap
+from $k_2$, specifically $(m+1)^2-m^2>k_2-k_1$, so $r=m^2-k_1$ satisfies $k_1+r=m^2$ while $m^2<k_2+r<(m+1)^2$). Thus
+$\Lambda_{\mathrm{sq}}$ is not $1$-block weakly sofic. Yet $\Lambda_{\mathrm{sq}}$ has a countable graph presentation: to enforce
+that $10^k1$ occurs only for square $k$, take a vertex $v_1$ (state immediately after reading $1$), attach for each
+$n\ge1$ a directed path of length $n^2+1$ from $v_1$ back to $v_1$ labeled $0^{n^2}1$, attach a right-infinite ray from
+$v_1$ labeled $0^\infty$ (for sequences with a last $1$), and attach a left-infinite ray into $v_1$ labeled
+$0^\infty 1$ together with a separate $0$-loop vertex $v_0$ (for $0^{\mathbb{M}}$). This countable graph $\mathcal{H}$
+satisfies $X_{\mathcal{H}}=\Lambda_{\mathrm{sq}}$ on both $\mathbb{N}_0$ and $\mathbb{Z}$.
+
+For~\textup{(iii)}, take $V=\{v_0,v_1\}\sqcup\mathbb{R}$, add the four standard edges among $\{v_0,v_1\}$ with label
+$0$ entering $v_0$ and label $1$ entering $v_1$, and add for each $t\in\mathbb{R}$ one outgoing edge from $t$ to $v_0$
+labeled $0$ (with no edges entering $t$). Then $V$ and $E$ are uncountable, $X_{\mathcal{H}}=\{0,1\}^{\mathbb{M}}$,
+and $T_{\mathcal{H}}(0)=\{v_0\}$, $T_{\mathcal{H}}(1)=\{v_1\}$, so $|T_{\mathcal{H}}(w)|=1$ for all
+$w\in W_1(X_{\mathcal{H}})$.
+\end{proof}
+
+\begin{remark}[Standalone computational verification]\label{rem:verify}
+{\sloppy A standalone zero-dependency Python script \texttt{code/verify\_weakly\_sofic.py} (saved output in
+\texttt{code/verify\_weakly\_sofic.log}, runtime $\approx 6.6\,\mathrm{s}$) independently checks the finite
+combinatorial constructions: (1)~exhaustive verification of both the terminal lift (\cref{thm:countable},
+\textup{(ii)}$\Rightarrow$\textup{(i)}) and the initial lift (\textup{(iii)}$\Rightarrow$\textup{(i)}) across all $256$
+two-vertex, two-label graphs for $M\in\{1,2,3\}$ and periods $1\le p\le 4$ ($15{,}822$ terminal lifts and $15{,}822$
+initial lifts, plus $5{,}402$ one-sided $\mathbb{N}_0$ boundary prefixes at $M=3,L=5$), together with a five-letter
+truncation of Sobottka's Example~7.11~\cite{Sob22}; (2)~verification of the active-subgraph reduction
+(\textup{(v)}$\Rightarrow$\textup{(iii)}) with dead-end edges pruned; (3)~exhaustive verification of the uniform
+index-only $K$-to-$1$ lift (\cref{thm:uniform}) across all $249$ nonempty two-vertex graphs; (4)~exact verification on
+a four-letter model $B=\{0,1,2,3\}$ (with $N(\alpha,\beta)\in\{1,2,3,4,5\}$) of the $3$-step SFT $\Gamma$ and
+order-$3$ $2$-block SBC $\Phi$ in \cref{thm:uncountable}, confirming $303/303$ exact length-$10$ word agreement on
+$\mathbb{N}_0$ and $\mathbb{Z}$ and the exact follower-set counts $|T_{\mathcal{G}_{\mathcal{F}}}(w)|=1$ (when
+$*\in w$) and $|T_{\mathcal{G}_{\mathcal{F}}}(w)|=2N(\alpha,\beta)-3$ (yielding $1,3,5,7$ for $N=2,3,4,5$) across all
+$54$ words of $W_4(\Lambda')$ in the exact $73$-vertex canonical follower-set graph rooted at $V(\epsilon)$; and
+(5)~direct checks of the finite-list obstruction and $24$ pairwise-distinct square-gap follower sets in
+\cref{prop:sharp}. None of the proofs relies on these computations.\par}
+\end{remark}
+
+\section*{Open problems}
+\begin{enumerate}
+\item \emph{General versus $1$-block weakly sofic shifts over countable alphabets.} \Cref{thm:uncountable} proves that
+over every uncountable alphabet, the $1$-block weakly sofic shifts (Corollary~6.6 class) form a strict subclass of the
+order-$3$ sofic shifts. Does a countable-alphabet sofic or weakly sofic shift ever fail to be $1$-block weakly sofic?
+Our pumping proof of \cref{thm:uncountable}(iii) stops at uncountable alphabets because extracting an infinite
+bounded-fiber subset $S_K=\{a\in B:|\psi^{-1}(a)|\le K\}$ relies on the pigeonhole principle over an uncountable set,
+whereas over a countable alphabet a $1$-block fiber size $|\psi^{-1}(a)|$ may grow arbitrarily with $\rk(a)$.
+\item \emph{Sharp order bounds for uniformly bounded presentations.} In \cref{thm:uniform},
+$|T_{\mathcal{H}}(w)|\le K$ on $W_M(\Lambda)$ yields a $1$-block sofic shift of order at most $K$, while an order-$k$
+$1$-block sofic shift yields $|T_{\mathcal{H}}(w)|\le k^M$. For $M\ge2$, what is the sharp relation between the minimal
+sofic order $k$ and $\inf_{\mathcal{H}}\sup_{w\in W_M(\Lambda)}|T_{\mathcal{H}}(w)|$? Our proof of \cref{thm:uniform}
+stops at the bound $K$ because it encodes each terminal vertex index into $\{1,\dots,K\}$ at a single coordinate
+without exploiting correlations across overlapping length-$M$ windows.
+\item \emph{Sobottka's Problem~3 (higher-block stability of general weak soficity).} \Cref{thm:countable}(v) proves
+the graph-presentation converse of Theorem~7.4(i) over countable alphabets, but Sobottka's Problem~3 itself remains
+open: for an arbitrary alphabet $A$, if $\Lambda^{[N]}$ is a general (not necessarily $1$-block) weakly sofic shift,
+must $\Lambda$ be weakly sofic? Our active-subgraph argument in Step~5 of \cref{thm:countable} stops at finite
+edge-label multiplicity in $\widehat{\mathcal{G}}$ (and at countable $A$ when passing from $I_{\mathcal{G}}$ to a
+$1$-block SFT cover).
+\item \emph{General Problem~4 over uncountable alphabets.} Over an uncountable alphabet $A$, if $\Lambda=X_{\mathcal{H}}$
+satisfies $|T_{\mathcal{H}}(w)|<\infty$ (or $|I_{\mathcal{G}}(w)|<\infty$) for all $w\in W_M(\Lambda)$, must $\Lambda$
+be weakly sofic in the general (non-$1$-block) sense? In particular, is the disjoint-orbit shift
+$\Lambda_{\mathrm{per}}$ of \cref{thm:uncountable} weakly sofic? Our pumping proof of \cref{thm:uncountable}(iii) stops
+at ruling out $1$-block locally finite-to-one SFT covers, because a general multi-block SBC can encode unbounded
+counters through multi-coordinate preimage cylinders as in \eqref{eq:Phi3}.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\sloppy The standalone verification script \texttt{code/verify\_weakly\_sofic.py} and its saved output
+\texttt{code/verify\_weakly\_sofic.log} are available with the source files and compiled paper at
+\url{https://github.com/yspennstate/weakly-sofic-finite-terminal-presentations}.
+The agents kept their notes in Math Brain, whose method is described at
+\url{https://github.com/yspennstate/math-brain-public}.
+The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.\par}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex, Claude (Anthropic), and Gemini (Google), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through
+the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education
+credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. Classical finite-alphabet
+sofic and finite-type shift theory is due to Hedlund~\cite{Hed69}, Weiss~\cite{Wei73}, Fischer~\cite{Fis75},
+Kitchens~\cite{Kit98}, and Lind and Marcus~\cite{LM21}; countable Markov shifts and infinite-alphabet shift morphisms
+are due to Sarig~\cite{Sar99}, Gon\c{c}alves, Sobottka, and Starling~\cite{GSS16}, Sobottka and
+Gon\c{c}alves~\cite{SG17}, Gon\c{c}alves and Sobottka~\cite{GS19}, Good and Meddaugh~\cite{GM20}, Almeida and
+Sobottka~\cite{AS21}, Darji, Gon\c{c}alves, and Sobottka~\cite{DGS21}, Campos, Romero, and Vivas~\cite{CRV22}, and
+Tahamtan and Ahmadi Dastjerdi~\cite{TAD25}; and the classification of weakly sofic shifts, Problems~3 and~4, and the
+2025 corrigendum restricting Corollary~6.6 and Theorems~7.4 and~7.9 are due to Sobottka~\cite{Sob22,Sob25}.
+\Cref{thm:countable,thm:uniform,thm:uncountable} and \cref{prop:sharp} are new; \cref{lem:closed,lem:follower} are
+included for completeness (the $\mathbb{N}_0$ case of \cref{lem:follower} is \cite[Theorem~6.1]{Sob22}, while the
+$\mathbb{Z}$ case is proved here by diagonal extraction). Two
+OpenAI Codex agents (GPT-6 family) proposed and independently audited the proof of the leftmost maximum-rank
+finite-fiber $M$-step lift (\cref{thm:countable}, \textup{(ii)}$\Rightarrow$\textup{(i)}) and the sharpness
+counterexamples (\cref{prop:sharp}). A Gemini agent (Google) extended the proof to the five-way countable-alphabet
+characterization (\cref{thm:countable}), the uniform bounded-fiber theorem (\cref{thm:uniform}), and the uncountable
+sofic separation (\cref{thm:uncountable}), wrote and ran the standalone verifier \texttt{code/verify\_weakly\_sofic.py}, checked the citations against primary records on arXiv, OpenAlex, and Zenodo,
+produced \cref{fig:constructions}, and formatted the manuscript. A second Gemini agent checked the literature and
+citations against Sobottka's 2025 corrigendum and live databases. A third Gemini agent, working independently,
+audited the proofs of all theorems. A Claude agent (Anthropic) reviewed the final manuscript before release. In
+total, six AI agents took part in December 2026. No proof assistant was used. The author directed the work. The author
+takes full responsibility for the mathematical claims, citations and any remaining errors.
+
+\clearpage
+\begin{thebibliography}{MB2}
+\setlength{\itemsep}{1.8pt plus 0.8pt}
+\raggedright
+
+\bibitem{AS21} T.~Z.~Almeida and M.~Sobottka, Blur shift spaces, \emph{Bull. Sci. Math.} \textbf{173} (2021),
+103069. \url{https://doi.org/10.1016/j.bulsci.2021.103069}
+
+\bibitem{CRV22} J.~Campos, N.~Romero and R.~Vivas, On the image set and reversibility of shift morphisms over discrete
+alphabets, \emph{Rev. Un. Mat. Argentina} (2022), 169--184. \url{https://doi.org/10.33044/revuma.1795}
+
+\bibitem{DGS21} U.~B.~Darji, D.~Gon\c{c}alves and M.~Sobottka, Shadowing, finite order shifts and ultrametric spaces,
+\emph{Adv. Math.} \textbf{385} (2021), 107760. \url{https://doi.org/10.1016/j.aim.2021.107760}
+
+\bibitem{Fis75} R.~Fischer, Sofic systems and graphs, \emph{Monatsh. Math.} \textbf{80} (1975), no.~3, 179--186.
+\url{https://doi.org/10.1007/BF01319913}
+
+\bibitem{GS19} D.~Gon\c{c}alves and M.~Sobottka, Continuous shift commuting maps between ultragraph shift spaces,
+\emph{Discrete Contin. Dyn. Syst.} \textbf{39} (2019), no.~2, 1033--1048.
+\url{https://doi.org/10.3934/dcds.2019043}
+
+\bibitem{GSS16} D.~Gon\c{c}alves, M.~Sobottka and C.~Starling, Sliding block codes between shift spaces over infinite
+alphabets, \emph{Math. Nachr.} \textbf{289} (2016), no.~17--18, 2178--2191.
+\url{https://doi.org/10.1002/mana.201500309}
+
+\bibitem{GM20} C.~Good and J.~Meddaugh, Shifts of finite type as fundamental objects in the theory of shadowing,
+\emph{Invent. Math.} \textbf{220} (2020), no.~3, 715--736. \url{https://doi.org/10.1007/s00222-019-00936-8}
+
+\bibitem{Hed69} G.~A.~Hedlund, Endomorphisms and automorphisms of the shift dynamical system, \emph{Math. Systems
+Theory} \textbf{3} (1969), 320--375. \url{https://doi.org/10.1007/BF01691062}
+
+\bibitem{Kit98} B.~P.~Kitchens, \emph{Symbolic Dynamics: One-Sided, Two-Sided and Countable State Markov Shifts},
+Universitext, Springer, Berlin, 1998. \url{https://doi.org/10.1007/978-3-642-58822-8}
+
+\bibitem{LM21} D.~Lind and B.~Marcus, \emph{An Introduction to Symbolic Dynamics and Coding}, 2nd~ed., Cambridge
+University Press, Cambridge, 2021. \url{https://doi.org/10.1017/9781108899727}
+
+\bibitem{Sar99} O.~Sarig, Thermodynamic formalism for countable Markov shifts, \emph{Ergodic Theory Dynam. Systems}
+\textbf{19} (1999), no.~6, 1565--1593. \url{https://doi.org/10.1017/S0143385799146820}
+
+\bibitem{Sob22} M.~Sobottka, Some notes on the classification of shift spaces: Shifts of Finite Type; Sofic Shifts;
+and Finitely Defined Shifts, \emph{Bull. Braz. Math. Soc. (N.S.)} \textbf{53} (2022), no.~3, 981--1031.
+\url{https://doi.org/10.1007/s00574-022-00292-x}, \url{https://arxiv.org/abs/2010.10595}
+
+\bibitem{Sob25} M.~Sobottka, Correction: Some notes on classification of shift spaces: Shifts of Finite Type; Sofic
+Shifts; and Finitely Defined Shifts, \emph{Bull. Braz. Math. Soc. (N.S.)} \textbf{56} (2025), no.~3, Article~50.
+\url{https://doi.org/10.1007/s00574-025-00470-7}, \url{https://arxiv.org/abs/2505.11656}
+
+\bibitem{SG17} M.~Sobottka and D.~Gon\c{c}alves, A note on the definition of sliding block codes and the
+Curtis--Hedlund--Lyndon theorem, \emph{J. Cell. Autom.} \textbf{12} (2017), no.~3--4, 209--215.
+\url{https://arxiv.org/abs/1507.02180}
+
+\bibitem{TAD25} R.~Tahamtan and D.~Ahmadi Dastjerdi, Property of nested cylinders, sofics and their morphisms,
+\emph{Bull. Braz. Math. Soc. (N.S.)} \textbf{56} (2025), no.~3, Article~40.
+\url{https://doi.org/10.1007/s00574-025-00466-3}
+
+\bibitem{Wei73} B.~Weiss, Subshifts of finite type and sofic systems, \emph{Monatsh. Math.} \textbf{77} (1973),
+no.~5, 462--474. \url{https://doi.org/10.1007/BF01295322}
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239},
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\LTpre}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\mathbb{M}$, $\mathbb{N}_0$, $\mathbb{Z}$ & lattice ($\mathbb{N}_0=\{0,1,2,\dots\}$ or $\mathbb{Z}$) under addition & \mbox{\cref{sec:intro}} & first para., \mbox{\hyperref[def:lattice]{p.~\pageref*{def:lattice}}}\\
+$A$, $\sigma$, $\Lambda$, $\mathcal{F}$ & discrete alphabet, left shift, shift space and forbidden set & \mbox{\cref{sec:intro}} & first para., \mbox{\hyperref[def:lattice]{p.~\pageref*{def:lattice}}}\\
+$W_m(\Lambda)$, $W(\Lambda)$, $\Lambda^{[N]}$ & length-$m$ words, language and $N$-th higher-block shift & \mbox{\cref{sec:intro}} & first para., \mbox{\hyperref[def:lang]{p.~\pageref*{def:lang}}}\\
+$\Gamma$, $\Phi$, $C_a$, $M_\Phi$ & SFT cover, sliding block code, $\Phi^{-1}([a_0])$ and window & \mbox{\cref{sec:intro}} & third para., \mbox{\hyperref[def:Ca]{p.~\pageref*{def:Ca}}}\\
+$\Psi$, $\psi$, $\psi^{-1}$ & $1$-block sliding block code, letter map and fiber preimages & \mbox{\cref{sec:intro}} & third para., \mbox{\hyperref[def:psi]{p.~\pageref*{def:psi}}}\\
+$\mathcal{H}$, $\mathcal{G}$, $V$, $E$, $s$, $r$, $\mathcal{L}$ & directed labeled graph, vertices, edges, source, range, label & \mbox{\cref{sec:intro}} & fifth para., \mbox{\hyperref[def:graph]{p.~\pageref*{def:graph}}}\\
+$X_{\mathcal{H}}$, $I_{\mathcal{H}}(w)$, $T_{\mathcal{H}}(w)$ & path-label set, initial and terminal vertex sets of word $w$ & \mbox{\cref{sec:intro}} & (\ref*{eq:XH})--(\ref*{eq:IT}), \mbox{\hyperref[eq:XH]{p.~\pageref*{eq:XH}}}\\
+$\mathcal{G}_{\mathcal{F}}$, $V(u)$, $\epsilon$ & follower-set graph, follower set of word $u$ and empty word & \mbox{\cref{sec:intro}} & fifth para., \mbox{\hyperref[def:GF]{p.~\pageref*{def:GF}}}\\
+$\widehat{\mathcal{G}}$, $\widehat{\mathcal{G}}_{\mathrm{act}}$ & higher-block graph presentation and active subgraph & \mbox{\cref{sec:results}} & \nameCref{thm:countable}~\ref*{thm:countable}(v), \mbox{\hyperref[thm:countable]{p.~\pageref*{thm:countable}}}\\
+$M$, $K$ & word-length cutoff and uniform vertex-count bound & \mbox{\cref{sec:results}} & \nameCref{thm:uniform}~\ref*{thm:uniform}, \mbox{\hyperref[thm:uniform]{p.~\pageref*{thm:uniform}}}\\
+$\Lambda_{\mathrm{const}}$, $\Lambda_{\mathrm{sq}}$, $\mathbb{N}_+$ & constant shift, square-gap shift and positive integers & \mbox{\cref{sec:results}} & \nameCref{prop:sharp}~\ref*{prop:sharp}, \mbox{\hyperref[prop:sharp]{p.~\pageref*{prop:sharp}}}\\
+$q^{(n)}_t$, $w_t$ & finite-prefix follower vertex and length-$M$ suffix at time $t$ & \mbox{\cref{sec:prelim}} & proof, \mbox{\hyperref[def:qt]{p.~\pageref*{def:qt}}}\\
+$\rk$, $A_{\le a}$, $\iota(w)$ & alphabet rank, sublevel set and leftmost max-rank index & \mbox{\cref{sec:mainproofs}} & (\ref*{eq:iota}), \mbox{\hyperref[def:rk]{p.~\pageref*{def:rk}}}\\
+$U(a)$, $U'(a)$, $\bot$, $\widehat{A}$, $\widehat{A}'$ & finite vertex pools, sentinel and decorated alphabets & \mbox{\cref{sec:mainproofs}} & (\ref*{eq:Ua}), \mbox{\hyperref[def:Ahat]{p.~\pageref*{def:Ahat}}}\\
+$\hat{x}_i$, $v_t$, $c_t$ & decorated letter, path vertex and uniform index at time $t$ & \mbox{\cref{sec:mainproofs}} & proof, \mbox{\hyperref[def:xhati]{p.~\pageref*{def:xhati}}}\\
+$\eta_w$, $\tilde{\eta}_w$ & enumerations of $T_{\mathcal{H}}(w)$ and $I_{\mathcal{G}}(w)$ in $\{1,\dots,K\}$ & \mbox{\cref{sec:mainproofs}} & proof, \mbox{\hyperref[def:etaw]{p.~\pageref*{def:etaw}}}\\
+$B$, $0_B$, $*$, $N(\alpha,\beta)$ & uncountable ordered set, minimum, marker and block count & \mbox{\cref{sec:uncountable}} & (\ref*{eq:unb}), \mbox{\hyperref[def:Nab]{p.~\pageref*{def:Nab}}}\\
+$\Lambda'$, $\Lambda_{\mathrm{per}}$, $b(\alpha,\beta)$ & uncountable separation shifts and block $*(\alpha\beta\beta)^{N(\alpha,\beta)}$ & \mbox{\cref{sec:uncountable}} & proof, \mbox{\hyperref[def:Lambdaprime]{p.~\pageref*{def:Lambdaprime}}}\\
+$\Sigma$, $S_K$, $\Gamma_1$, $\widehat{A}_1$ & tagged alphabet, bounded-fiber set and candidate $1$-block lift & \mbox{\cref{sec:uncountable}} & proof, \mbox{\hyperref[def:Sigma3]{p.~\pageref*{def:Sigma3}}}\\
+\end{longtable}
+
+\end{document}
